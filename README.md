@@ -1,14 +1,14 @@
 <h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/logo/telma-horizontal-dark.svg">
-    <img src="./assets/logo/telma-horizontal-light.svg" alt="Telma" width="289" height="80">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tana-gh/telma/main/assets/logo/telma-horizontal-dark.svg">
+    <img src="https://raw.githubusercontent.com/tana-gh/telma/main/assets/logo/telma-horizontal-light.svg" alt="Telma" width="289" height="80">
   </picture>
 </h1>
 
 A web UI library where each flow of your app reads from start to finish, and can be saved, restored and tested.
 
 > [!NOTE]
-> This is a prototype. It isn't published to npm, and the API changes without notice.
+> Telma is still experimental. Its API may change without notice.
 
 ## Features
 
@@ -69,7 +69,7 @@ const CheckoutView = view(({ ask, emit }) => (
 ));
 ```
 
-**The [Quick Start](docs/content/quick-start.md) builds the whole app, and the [guide](docs/content/guide/overview.md) explains everything Telma can do.**
+**The [Quick Start](https://tana-gh.github.io/telma/quick-start) builds the whole app, and the [guide](https://tana-gh.github.io/telma/guide/overview) explains everything Telma can do.**
 
 ## Trying the examples
 
@@ -92,17 +92,16 @@ Except in `dev:ssr`, reloading partway through picks up where you left off. Open
 
 ## Using it in your app
 
-Build a package file, and copy the starter: a small memo app with configuration and tests.
+Copy the starter, a small memo app with configuration and tests, and install Telma.
 
 ```sh
-pnpm pack                                     # Creates telma-0.1.0.tgz
-cp -r examples/starter ../my-app
-cd ../my-app
-npm install ../telma/telma-0.1.0.tgz
+npx degit tana-gh/telma/examples/starter my-app
+cd my-app
+npm install telma
 npm run dev
 ```
 
-To add Telma to an existing app, see [Adding it to an existing app](docs/content/quick-start.md#adding-it-to-an-existing-app), and install the package file instead of `telma`.
+To add Telma to an existing app, see [Adding it to an existing app](https://tana-gh.github.io/telma/quick-start#adding-it-to-an-existing-app).
 
 ## Working on Telma
 
@@ -131,4 +130,4 @@ GitHub Actions runs all of these checks for each pull request and each push to `
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/tana-gh/telma/blob/main/LICENSE)

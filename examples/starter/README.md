@@ -1,17 +1,13 @@
 # my-app
 
-A starting point for apps built with [Telma](https://github.com/tana-gh/telma). It contains a small app for writing and saving memos. `docs/content/guide/` in the Telma repository explains how to write one.
+A starting point for apps built with [Telma](https://github.com/tana-gh/telma). It contains a small app for writing and saving memos. The [guide](https://tana-gh.github.io/telma/guide/overview) explains how to write one.
 
 ## Getting started
 
-Telma isn't published to npm, so build a package file and install that. Run the following in the Telma directory.
-
 ```sh
-pnpm install
-pnpm pack                                # Creates telma-0.1.0.tgz
-cp -r examples/starter ../my-app
-cd ../my-app
-npm install ../telma/telma-0.1.0.tgz     # Also installs the other dependencies
+npx degit tana-gh/telma/examples/starter my-app
+cd my-app
+npm install telma     # Also installs the other dependencies
 npm run dev
 ```
 

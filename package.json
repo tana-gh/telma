@@ -22,7 +22,6 @@
     "type": "git",
     "url": "git+https://github.com/tana-gh/telma.git"
   },
-  "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.12"
