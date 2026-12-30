@@ -1,0 +1,203 @@
+:root {
+  color-scheme: light dark;
+  /* The same colors in every example, and on the documentation site that shows them. */
+  --text: light-dark(#0c2a2d, #dcf1ef);
+  --background: light-dark(#e6f6f4, #072527);
+  --raised: light-dark(#f5fcfb, #14474a);
+  --surface: light-dark(#d5eeeb, #0d3336);
+  --line: light-dark(#a9d4d0, #20565a);
+  --control-line: light-dark(#4f8885, #4a9391);
+  --brand: light-dark(#0a5f65, #6fe3db);
+  --alert: light-dark(#a81522, #ffa39b);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+  accent-color: var(--brand);
+}
+body {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+h3 {
+  font-size: 0.875rem;
+  margin: 0;
+}
+small {
+  font-weight: normal;
+  opacity: 0.7;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button,
+input:not([type="checkbox"]),
+textarea {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.375rem;
+  color: inherit;
+  background: var(--raised);
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--brand);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  border-color: var(--control-line);
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+[role="alert"] {
+  color: var(--alert);
+}
+.body {
+  white-space: pre-wrap;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  min-height: 3rem;
+}
+.toolbar p {
+  margin: 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.columns section {
+  background: var(--surface);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  min-height: 16rem;
+}
+.columns ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+/* On narrow screens, one below the other. */
+@media (max-width: 40rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .columns section {
+    min-height: 6rem;
+  }
+}
+.columns.dragging {
+  user-select: none;
+  cursor: grabbing;
+}
+/* Skip layout for cards that are off screen. */
+.card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2.75rem;
+}
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--raised);
+}
+.card.unsaved {
+  border-style: dashed;
+}
+.card.lifted {
+  outline: 3px solid var(--brand);
+  box-shadow: 0 0.25rem 0.75rem rgb(2 24 26 / 40%);
+}
+.card button {
+  padding: 1px 6px;
+}
+.card button.title {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.card button.handle {
+  touch-action: none;
+  cursor: grab;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+.card [role="alert"] {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+}
+dialog {
+  color: inherit;
+  background: var(--background);
+  border: 1px solid var(--control-line);
+  border-radius: 0.5rem;
+  width: min(32rem, 90vw);
+  box-sizing: border-box;
+}
+dialog::backdrop {
+  background: rgb(2 24 26 / 60%);
+}
+dialog label {
+  display: block;
+  margin-bottom: 1rem;
+}
+dialog input,
+dialog textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+[readonly] {
+  opacity: 0.6;
+}
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

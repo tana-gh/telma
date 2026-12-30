@@ -1,0 +1,2 @@
+# The documentation site has its own dependencies, so that telma itself isn't affected by them.
+packages: []

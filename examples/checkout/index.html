@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telma: A payment</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <h1>Telma: A payment</h1>
+    <div id="shop"></div>
+    <footer>
+      <p>
+        <label><input type="checkbox" id="fail" /> Fail the next payment</label><br />
+        <small>A payment takes 3 seconds. If you reload partway through, it picks up where you left off.</small>
+      </p>
+      <button id="reset" type="button">Start over</button>
+    </footer>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

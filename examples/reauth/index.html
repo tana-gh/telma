@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telma: Logging in again</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <h1>Telma: When the login expires during a payment</h1>
+    <div>
+      <div id="shop"></div>
+      <p>
+        <label><input type="checkbox" id="expire" checked /> Expire the login at the next payment</label><br />
+        <small
+          >The correct code is 1234. If you reload partway through, it picks up where you left off. The code isn't
+          saved, so you will need to enter it again.</small
+        >
+      </p>
+      <button id="reset" type="button">Start over</button>
+    </div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

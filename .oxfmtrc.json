@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  // Changing one cell of a table in Markdown would change every line of it.
+  "ignorePatterns": ["dist", "tmp", "pnpm-lock.yaml", "**/telma.lock.json", "**/*.md"],
+  // Keep the order in which the fields were written.
+  "sortPackageJson": false
+}

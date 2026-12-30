@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telma: Task board</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="screen"></div>
+    <fieldset>
+      <legend>Things to try (other people act after 3 seconds, on the open card or else the first one)</legend>
+      <button id="move" type="button">Someone moves it</button>
+      <button id="rewrite" type="button">Someone rewrites it</button>
+      <button id="remove" type="button">Someone deletes it</button>
+      <button id="disconnect" type="button">Disconnect</button>
+      <label><input type="checkbox" id="fail" /> Fail the next request</label>
+      <button id="reset" type="button">Start over</button>
+    </fieldset>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>
