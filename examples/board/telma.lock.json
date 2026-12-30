@@ -1,0 +1,88 @@
+{
+  "stores": {
+    "app": {
+      "version": 0,
+      "shape": {}
+    },
+    "clashes": {
+      "version": 0,
+      "shape": {
+        "items": "{ id: string; mine: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number }; theirs: null | { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number } }[]"
+      }
+    },
+    "draft": {
+      "version": 0,
+      "shape": {
+        "body": "string",
+        "title": "string"
+      }
+    },
+    "filter": {
+      "version": 0,
+      "shape": {
+        "text": "string"
+      }
+    },
+    "notice": {
+      "version": 0,
+      "shape": {
+        "text": "null | string"
+      }
+    },
+    "pending": {
+      "version": 0,
+      "shape": {
+        "ops": "{ base: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number }; card: string; id: string; patch: { body?: string; column?: \"doing\" | \"done\" | \"todo\"; order?: number; title?: string }; version: number }[]"
+      }
+    },
+    "saved": {
+      "version": 0,
+      "shape": {
+        "cards": "{ [key: string]: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number } }",
+        "until": "number"
+      }
+    }
+  },
+  "scenarios": {
+    "board": {
+      "version": 0,
+      "shape": {
+        "failed": "{}",
+        "loading": "{}",
+        "ready": "{}"
+      }
+    },
+    "editing": {
+      "version": 0,
+      "shape": {
+        "closed": "{}",
+        "confirming": "{ draft: { body: string; key: string; title: string }; seen: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number } }",
+        "conflicted": "{ draft: { body: string; key: string; title: string }; seen: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number }; theirs: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number } }",
+        "editing": "{ draft: { body: string; key: string; title: string }; seen: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number } }",
+        "gone": "{ draft: { body: string; key: string; title: string }; seen: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number } }"
+      }
+    },
+    "feed": {
+      "version": 0,
+      "shape": {
+        "listening": "{}",
+        "waiting": "{}"
+      }
+    },
+    "moving": {
+      "version": 0,
+      "shape": {
+        "idle": "{}",
+        "lifted": "{ id: string; to: { before: null | string; column: \"doing\" | \"done\" | \"todo\" } }"
+      }
+    },
+    "saving": {
+      "version": 0,
+      "shape": {
+        "done": "{}",
+        "failed": "{ op: { base: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number }; card: string; id: string; patch: { body?: string; column?: \"doing\" | \"done\" | \"todo\"; order?: number; title?: string }; version: number } }",
+        "sending": "{ op: { base: { body: string; column: \"doing\" | \"done\" | \"todo\"; id: string; order: number; title: string; version: number }; card: string; id: string; patch: { body?: string; column?: \"doing\" | \"done\" | \"todo\"; order?: number; title?: string }; version: number } }"
+      }
+    }
+  }
+}

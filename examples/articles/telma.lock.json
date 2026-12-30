@@ -1,0 +1,43 @@
+{
+  "stores": {
+    "app": {
+      "version": 0,
+      "shape": {}
+    },
+    "articles": {
+      "version": 0,
+      "shape": {
+        "items": "null | { body: string; id: number; title: string }[]"
+      }
+    },
+    "draft": {
+      "version": 0,
+      "shape": {
+        "body": "string",
+        "title": "string"
+      }
+    }
+  },
+  "scenarios": {
+    "editing": {
+      "version": 0,
+      "shape": {
+        "confirming": "{ next: { hash: string; name: \"edit\"; params: { id: string }; query: { [key: string]: string } } | { hash: string; name: \"list\"; params: {}; query: { [key: string]: string } } | { hash: string; name: \"missing\"; params: { path: string }; query: { [key: string]: string } }; original: { body: string; id: number; title: string } }",
+        "editing": "{ error?: string; original: { body: string; id: number; title: string } }",
+        "leaving": "{ original: { body: string; id: number; title: string } }",
+        "left": "{}",
+        "missing": "{ id: string }",
+        "opening": "{ id: string }",
+        "saving": "{ article: { body: string; id: number; title: string }; original: { body: string; id: number; title: string } }"
+      }
+    },
+    "fetching": {
+      "version": 0,
+      "shape": {
+        "failed": "{}",
+        "loading": "{}",
+        "ready": "{}"
+      }
+    }
+  }
+}

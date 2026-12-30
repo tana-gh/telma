@@ -1,0 +1,121 @@
+{
+  "name": "telma",
+  "version": "0.1.0",
+  "description": "A web UI library where each flow of your app reads from start to finish, and can be saved, restored and tested",
+  "keywords": [
+    "ui",
+    "framework",
+    "state-management",
+    "state-machine",
+    "workflow",
+    "jsx",
+    "ssr",
+    "router",
+    "typescript",
+    "vite"
+  ],
+  "homepage": "https://tana-gh.github.io/telma/",
+  "bugs": "https://github.com/tana-gh/telma/issues",
+  "author": "tana-gh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tana-gh/telma.git"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./dom": "./src/dom.ts",
+    "./dom/internal": "./src/dom/internal.ts",
+    "./server": "./src/server.ts",
+    "./server/internal": "./src/fill-page.ts",
+    "./url": "./src/url.ts",
+    "./router": "./src/router.ts",
+    "./head": "./src/head.ts",
+    "./jsx-runtime": "./src/jsx-runtime.ts",
+    "./vite": "./src/compiler/vite.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "bin": {
+      "telma": "./dist/devtools/bin.js"
+    },
+    "exports": {
+      ".": "./dist/index.js",
+      "./dom": "./dist/dom.js",
+      "./dom/internal": "./dist/dom/internal.js",
+      "./server": "./dist/server.js",
+      "./server/internal": "./dist/fill-page.js",
+      "./url": "./dist/url.js",
+      "./router": "./dist/router.js",
+      "./head": "./dist/head.js",
+      "./jsx-runtime": "./dist/jsx-runtime.js",
+      "./vite": "./dist/compiler/vite.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts examples/checkout",
+    "dev:reauth": "vite --config vite.config.ts examples/reauth",
+    "dev:articles": "vite --config vite.config.ts examples/articles",
+    "dev:board": "vite --config vite.config.ts examples/board",
+    "dev:ssr": "node examples/ssr/server.ts",
+    "start:ssr": "node examples/ssr/server.ts --production",
+    "bench": "node bench/run.mjs",
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "prepack": "node scripts/require-pnpm.mjs && pnpm build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm check:package",
+    "check:package": "node scripts/check-package.mjs",
+    "docs:build": "pnpm --dir docs build",
+    "docs:check": "tsc -p docs && pnpm docs:build && node --test docs/tests/site.test.ts",
+    "docs:dev": "pnpm --dir docs dev",
+    "docs:diagrams": "node docs/scripts/diagrams.ts",
+    "docs:preview": "pnpm --dir docs preview",
+    "flow": "node src/devtools/bin.ts flow",
+    "shapes": "node src/devtools/bin.ts shapes",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:browsers": "vitest run --config vitest.browsers.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@jridgewell/gen-mapping": "^0.3.13",
+    "immer": "^11.2.26"
+  },
+  "devDependencies": {
+    "@jridgewell/trace-mapping": "^0.3.31",
+    "@types/node": "^26.6.12",
+    "@vitest/browser-playwright": "5.1.2",
+    "mermaid": "^13.0.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "mermaid": "^13.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "mermaid": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  }
+}

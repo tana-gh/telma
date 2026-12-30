@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light dark;
+  /* The same colors in every example, and on the documentation site that shows them. */
+  --text: light-dark(#0c2a2d, #dcf1ef);
+  --background: light-dark(#e6f6f4, #072527);
+  --raised: light-dark(#f5fcfb, #14474a);
+  --line: light-dark(#a9d4d0, #20565a);
+  --control-line: light-dark(#4f8885, #4a9391);
+  --brand: light-dark(#0a5f65, #6fe3db);
+  --alert: light-dark(#a81522, #ffa39b);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--background);
+  accent-color: var(--brand);
+}
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+h1:focus {
+  outline: none;
+}
+h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button,
+input:not([type="checkbox"]),
+textarea {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.375rem;
+  color: inherit;
+  background: var(--raised);
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--brand);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  border-color: var(--control-line);
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+a {
+  color: var(--brand);
+}
+/* Keeps buttons apart, also when they take up several lines. */
+button {
+  margin: 0 0.5rem 0.5rem 0;
+}
+label {
+  display: block;
+  margin-bottom: 1rem;
+}
+input:not([type="checkbox"]),
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+[aria-disabled="true"],
+[readonly] {
+  opacity: 0.6;
+}
+[role="alert"] {
+  color: var(--alert);
+}
+dialog {
+  color: inherit;
+  background: var(--background);
+  border: 1px solid var(--control-line);
+  border-radius: 0.5rem;
+}
+dialog::backdrop {
+  background: rgb(2 24 26 / 60%);
+}

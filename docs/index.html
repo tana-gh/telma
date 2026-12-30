@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--head-->
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      // Before anything is drawn, so that the page doesn't flash in the wrong theme.
+      document.documentElement.classList.add("js");
+      try {
+        document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("telma-docs")).theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="site"><!--html--></div>
+    <!--state-->
+    <script type="module" src="/src/entry-client.tsx"></script>
+  </body>
+</html>

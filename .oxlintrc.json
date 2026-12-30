@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "options": { "typeAware": true, "reportUnusedDisableDirectives": "error" },
+  "categories": { "correctness": "error" },
+  "ignorePatterns": ["dist", "tmp"],
+  "rules": {
+    // Points out what a dependency is going to remove. Only a warning, since it still works for now.
+    "typescript/no-deprecated": "warn",
+    "eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "ignoreRestSiblings": true }],
+    // Many of the copies it reports are there because the original changes during the loop.
+    "unicorn/no-useless-spread": "off",
+    // telma rejects objects at runtime before turning a value into text, which this rule can't see.
+    "typescript/no-base-to-string": "off",
+    "typescript/restrict-template-expressions": "off",
+    // void also marks a value that is ignored on purpose.
+    "typescript/no-meaningless-void-operator": "off"
+  },
+  "overrides": [
+    {
+      // Runs the conditions the analysis found, to compare them with what the code does.
+      "files": ["tests/flow.test.ts"],
+      "rules": { "typescript/no-implied-eval": "off" }
+    },
+    {
+      // node:test waits for the promises that test and describe return by itself.
+      "files": ["docs/tests/*.test.ts"],
+      "rules": { "typescript/no-floating-promises": "off" }
+    }
+  ]
+}

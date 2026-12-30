@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Telma">
+  <defs><linearGradient id="telma-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#14B1AF"/><stop offset="1" stop-color="#0D6D73"/>
+  </linearGradient></defs>
+  <rect width="256" height="256" rx="56" fill="url(#telma-bg)"/>
+  <path d="M108.5 35.05V59.75M108.5 119.55V157.25Q108.5 206.65 157.9 206.65H191.7" fill="none" stroke="#fff" stroke-width="31.2"/>
+  <circle cx="108.5" cy="35.05" r="15.6" fill="#fff"/>
+  <circle cx="193" cy="206.65" r="29.9" fill="#fff"/>
+  <path d="M48.7 89.65H176.1" fill="none" stroke="#9FF3EC" stroke-width="31.2" stroke-linecap="round"/>
+  <path d="M173.5 59.75L216.4 89.65L173.5 119.55Z" fill="#9FF3EC" stroke="#9FF3EC" stroke-width="13" stroke-linejoin="round"/>
+</svg>

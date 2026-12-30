@@ -1,0 +1,68 @@
+{
+  "stores": {
+    "app": {
+      "version": 0,
+      "shape": {}
+    },
+    "cart": {
+      "version": 0,
+      "shape": {
+        "discount": "number",
+        "items": "{ id: string; price: number }[]"
+      },
+      "past": [
+        {
+          "items": "{ id: string; price: number }[]"
+        }
+      ]
+    },
+    "loginForm": {
+      "version": 0,
+      "shape": {
+        "code": "Secret",
+        "error": "null | string"
+      }
+    },
+    "session": {
+      "version": 0,
+      "shape": {
+        "user": "string"
+      }
+    }
+  },
+  "scenarios": {
+    "checkout": {
+      "version": 0,
+      "shape": {
+        "done": "{ receipt: string }",
+        "idle": "{ error?: string }",
+        "paying": "{ amount: number; key: string }",
+        "reauth": "{ payment: { amount: number; key: string }; user: string }"
+      }
+    },
+    "coupon": {
+      "version": 0,
+      "shape": {
+        "refused": "{}",
+        "unused": "{}",
+        "used": "{}"
+      }
+    },
+    "login": {
+      "version": 0,
+      "shape": {
+        "asking": "{ user: string }",
+        "cancelled": "{}",
+        "done": "{}",
+        "verifying": "{ code: Secret; user: string }"
+      }
+    },
+    "refresh": {
+      "version": 0,
+      "shape": {
+        "fetching": "{ ids: string[] }",
+        "idle": "{ failed?: boolean }"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+body {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+button,
+input {
+  font: inherit;
+}
+form {
+  display: flex;
+  gap: 0.5rem;
+}
+input {
+  flex: 1;
+  min-width: 0;
+}
+input[readonly] {
+  opacity: 0.6;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #8884;
+  overflow-wrap: anywhere;
+}
+[role="alert"] {
+  color: light-dark(#b00020, #ff8a80);
+}

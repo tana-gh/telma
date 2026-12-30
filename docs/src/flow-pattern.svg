@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none" stroke="#000" stroke-width="4">
+  <!-- Steps and the moves between them. Lines that leave on one side come in on the other. Only the shapes matter: style.css gives the color. -->
+  <rect x="40" y="50" width="110" height="44" rx="12"/>
+  <rect x="230" y="50" width="110" height="44" rx="12"/>
+  <rect x="230" y="220" width="110" height="44" rx="12"/>
+  <circle cx="95" cy="242" r="20"/>
+  <path d="M0 72H26M150 72H216M340 72H480M420 0V48Q420 72 444 72M285 94V206M230 242H130M340 242H396Q420 242 420 266V360"/>
+  <path d="M95 222V108" stroke-dasharray="9 8"/>
+  <g fill="#000" stroke-linejoin="round">
+    <path d="M26 65L36 72L26 79ZM216 65L226 72L216 79ZM278 206L285 216L292 206ZM129 235L119 242L129 249ZM88 108L95 98L102 108Z"/>
+    <circle cx="95" cy="242" r="9"/>
+  </g>
+</svg>
