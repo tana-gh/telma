@@ -15,10 +15,10 @@ import {
   when,
   type End,
   type Snapshot,
-} from "telma";
-import { text, rendered, template } from "telma/dom/internal";
-import type { Head } from "telma/head";
-import { createServerApp, type ServerPage } from "telma/server";
+} from "telmajs";
+import { text, rendered, template } from "telmajs/dom/internal";
+import type { Head } from "telmajs/head";
+import { createServerApp, type ServerPage } from "telmajs/server";
 import { controlled } from "./helpers.ts";
 
 const Data = store("data", { state: { text: "", token: secret("s3cret") } });

@@ -11,10 +11,18 @@ import {
   when,
   type Snapshot,
   type Start,
-} from "telma";
-import { view } from "telma/dom";
-import { createRouter, defineRoutes, goTo, preload, RouterView, type Page, type SyncRoutesOptions } from "telma/router";
-import { createServerApp } from "telma/server";
+} from "telmajs";
+import { view } from "telmajs/dom";
+import {
+  createRouter,
+  defineRoutes,
+  goTo,
+  preload,
+  RouterView,
+  type Page,
+  type SyncRoutesOptions,
+} from "telmajs/router";
+import { createServerApp } from "telmajs/server";
 import { reload } from "./helpers.ts";
 import {
   BASE,

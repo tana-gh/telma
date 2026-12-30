@@ -1,5 +1,5 @@
 // What the articles use besides plain HTML. scripts/markdown.ts puts these in.
-import { type Children, For, view } from "telma/dom";
+import { type Children, For, view } from "telmajs/dom";
 import { CopyPressed, copying, PackageManagerChosen } from "./scenarios.ts";
 import { PACKAGE_MANAGERS, type PackageManager } from "./site.ts";
 import { Preferences } from "./state.ts";

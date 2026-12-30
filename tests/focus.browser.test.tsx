@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 
-import { Show, view } from "telma/dom";
+import { Show, view } from "telmajs/dom";
 import { Add, Changed, Data, Set, show } from "./views.ts";
 
 test("autofocus takes the focus each time it appears", () => {

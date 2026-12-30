@@ -13,9 +13,9 @@ import {
   when,
   type End,
   type Start,
-} from "telma";
-import { view } from "telma/dom";
-import { createRouter, defineRoutes, RouterView } from "telma/router";
+} from "telmajs";
+import { view } from "telmajs/dom";
+import { createRouter, defineRoutes, RouterView } from "telmajs/router";
 import { BASE } from "./pages.ts";
 
 export const tree = {

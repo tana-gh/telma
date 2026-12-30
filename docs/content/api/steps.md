@@ -4,11 +4,11 @@ description: The functions that make up a step of a scenario, and what the handl
 
 # Steps
 
-A step of a scenario returns a list of the following. Everything on this page is imported from `telma`.
+A step of a scenario returns a list of the following. Everything on this page is imported from `telmajs`.
 
 ## Waiting
 
-::: api telma
+::: api telmajs
 - `when`: [Events and conditions](../guide/scenarios.md#events-and-conditions)
 - `elapsed`: [Waiting for time to pass](../guide/scenarios.md#waiting-for-time-to-pass)
 - `reached`: [Waiting for time to pass](../guide/scenarios.md#waiting-for-time-to-pass)
@@ -18,7 +18,7 @@ A step of a scenario returns a list of the following. Everything on this page is
 
 ## Tasks and connections
 
-::: api telma
+::: api telmajs
 - `run`: [Running a task](../guide/scenarios.md#running-a-task)
 - `listen`: [Receiving a series of values](../guide/scenarios.md#receiving-a-series-of-values)
 - `Out`
@@ -26,7 +26,7 @@ A step of a scenario returns a list of the following. Everything on this page is
 
 ## Services
 
-::: api telma
+::: api telmajs
 - `service`: [Services](../guide/scenarios.md#services)
 - `replace`: [Services](../guide/scenarios.md#services)
 - `Task`
@@ -35,14 +35,14 @@ A step of a scenario returns a list of the following. Everything on this page is
 
 ## Other scenarios
 
-::: api telma
+::: api telmajs
 - `call`: [Calling another scenario](../guide/combining.md#calling-another-scenario)
 - `callEach`: [Running any number of things in parallel](../guide/combining.md#running-any-number-of-things-in-parallel)
 :::
 
 ## Stores
 
-::: api telma
+::: api telmajs
 - `lock`: [Locking a store](../guide/locks.md#locking-a-store)
 - `editable`: [Connecting inputs](../guide/inputs.md#connecting-inputs)
 - `own`: [Keeping a store for each item](../guide/combining.md#keeping-a-store-for-each-item)
@@ -61,7 +61,7 @@ The functions you pass to `when`, `run` and so on receive `$` as their first arg
 
 You need these names only when you move part of a handler into a function of its own.
 
-::: api telma
+::: api telmajs
 - `Context`: [What a step can contain](../guide/scenarios.md#what-a-step-can-contain)
 - `EventContext`
 - `SendContext`: [Saying what to do when refused](../guide/locks.md#saying-what-to-do-when-refused)
@@ -73,7 +73,7 @@ You need these names only when you move part of a handler into a function of its
 
 What `trySend` and `send` of `$` return. Continue with their methods, as in `$.trySend(ApplyCoupon, coupon).to("applied").locked(...)`.
 
-::: api telma
+::: api telmajs
 - `TrySent`: [Saying what to do when refused](../guide/locks.md#saying-what-to-do-when-refused)
 - `EventTrySent`
 - `Refusable`
@@ -85,7 +85,7 @@ What `trySend` and `send` of `$` return. Continue with their methods, as in `$.t
 
 What the functions on this page return. You rarely write these yourself.
 
-::: types telma
+::: types telmajs
 - `Wait`: Anything a step can contain
 - `OnEvent`: What `when` returns for an event. Continue with `do`
 - `OnCondition`: What `when` returns for a condition. Continue with `do`

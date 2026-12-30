@@ -14,8 +14,8 @@ import {
   store,
   when,
   type Start,
-} from "telma";
-import { For, view, type AttributesOf } from "telma/dom";
+} from "telmajs";
+import { For, view, type AttributesOf } from "telmajs/dom";
 import { Changed, Data, Set, show } from "./views.ts";
 
 describe("bind", () => {

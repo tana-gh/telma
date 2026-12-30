@@ -1,5 +1,5 @@
 // Services: what the app asks of the world outside. server.ts stands in for a real server.
-import { service, type Out } from "telma";
+import { service, type Out } from "telmajs";
 import * as server from "./server.ts";
 import type { Card, Change, Op } from "./types.ts";
 

@@ -19,7 +19,7 @@ A view runs only once, so pass a value that changes as a function. A value passe
 A component receives `children` and places them where you write `{children}`. Other props of the same type give you more slots.
 
 ```tsx
-import { Show, view, type Children } from "telma/dom";
+import { Show, view, type Children } from "telmajs/dom";
 
 const Card = view<{ title: string; children: Children; footer?: Children }>(
   (_, { title, children, footer }) => (
@@ -50,7 +50,7 @@ const Card = view<{ title: string; children: Children; footer?: Children }>(
 Add an element's attributes to the props with `AttributesOf`, and spread the remaining props onto the element.
 
 ```tsx
-import { view, type AttributesOf, type Children } from "telma/dom";
+import { view, type AttributesOf, type Children } from "telmajs/dom";
 
 const Button = view<AttributesOf<"button"> & { children: Children }>(
   (_, { children, ...rest }) => (

@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
-import { telma } from "telma/vite";
+import { telma } from "telmajs/vite";
 import { articles } from "./scripts/articles.ts";
 import { demos } from "./scripts/demos.ts";
 

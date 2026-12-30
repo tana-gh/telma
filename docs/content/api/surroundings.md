@@ -6,9 +6,9 @@ description: Routing, keeping the URL and head in step, making HTML on the serve
 
 What connects an app to its surroundings. Each part is imported from a place of its own.
 
-## `telma/router`
+## `telmajs/router`
 
-::: api telma/router
+::: api telmajs/router
 - `defineRoutes`: [Defining the URLs](../guide/routing.md#defining-the-urls)
 - `Routes`: [Loading views](../guide/routing.md#loading-views)
 - `createRouter`: [Giving pages views and scenarios](../guide/routing.md#giving-pages-views-and-scenarios), [Sending people elsewhere](../guide/routing.md#sending-people-elsewhere)
@@ -27,7 +27,7 @@ What connects an app to its surroundings. Each part is imported from a place of 
 
 ### Types
 
-::: types telma/router
+::: types telmajs/router
 - `Router`: What `createRouter` returns. `urls` lists the URL of every page, to [make a static site](../guide/routing.md#on-the-server)
 - `GoTo`: What `goTo` returns
 - `Preload`: What `preload` returns
@@ -36,35 +36,35 @@ What connects an app to its surroundings. Each part is imported from a place of 
 - `PageView`: A view of a page, or a function that imports it
 :::
 
-## `telma/url`
+## `telmajs/url`
 
-::: api telma/url
+::: api telmajs/url
 - `syncUrl`: [Keeping the URL in step](../guide/pages.md#keeping-the-url-in-step)
 - `UrlOptions`
 - `ScrollOptions`: [Scrolling after moving](../guide/pages.md#scrolling-after-moving)
 :::
 
-## `telma/head`
+## `telmajs/head`
 
-::: api telma/head
+::: api telmajs/head
 - `syncHead`: [Titles and other parts of `<head>`](../guide/pages.md#titles-and-other-parts-of-head)
 - `Head`
 - `HeadMeta`
 - `HeadLink`
 :::
 
-## `telma/server`
+## `telmajs/server`
 
-::: api telma/server
+::: api telmajs/server
 - `createServerApp`: [Rendering on the server](../guide/ssr.md)
 - `ServerAppOptions`
 - `ServerApp`
 - `ServerPage`: [Putting it into the page](../guide/ssr.md#putting-it-into-the-page)
 :::
 
-## `telma/vite`
+## `telmajs/vite`
 
-::: api telma/vite
+::: api telmajs/vite
 - `telma`: [Adding it to an existing app](../quick-start.md#adding-it-to-an-existing-app)
 - `TelmaOptions`: [Devtools](../guide/devtools.md), [Putting it into the page](../guide/ssr.md#putting-it-into-the-page)
 - `MadePage`: [Putting it into the page](../guide/ssr.md#putting-it-into-the-page)

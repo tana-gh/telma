@@ -1,4 +1,4 @@
-import { view } from "telma/dom";
+import { view } from "telmajs/dom";
 
 /** A sun in the light theme, and a moon in the dark one. The style sheet shows the right one, as for the logo. */
 export const ThemeIcon = view(() => (

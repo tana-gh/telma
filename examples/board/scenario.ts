@@ -17,7 +17,7 @@ import {
   type Moved,
   type SendContext,
   type Start,
-} from "telma";
+} from "telmajs";
 import { COLUMNS, Saved, Filter, App, Draft, cards, nextOps, inColumn, columns } from "./state.ts";
 import {
   Load,

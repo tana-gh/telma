@@ -1,7 +1,7 @@
-import { createApp } from "telma";
-import { hydrate, serverState } from "telma/dom";
-import { syncHead } from "telma/head";
-import { loadPage, RouterView, syncRoutes } from "telma/router";
+import { createApp } from "telmajs";
+import { hydrate, serverState } from "telmajs/dom";
+import { syncHead } from "telmajs/head";
+import { loadPage, RouterView, syncRoutes } from "telmajs/router";
 import { head, router } from "./router.ts";
 import { PreferencesFound, scenarios, SearchRequested } from "./scenarios.ts";
 import { PACKAGE_MANAGERS } from "./site.ts";

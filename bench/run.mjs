@@ -1,5 +1,5 @@
 // Measures a production build in Google Chrome. With a commit, also measures that version and compares the two.
-// Usage: pnpm bench [commit]. The commit must have everything that the benchmark uses, such as telma/router.
+// Usage: pnpm bench [commit]. The commit must have everything that the benchmark uses, such as telmajs/router.
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";

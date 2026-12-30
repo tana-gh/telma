@@ -1,6 +1,6 @@
 // Scenarios: what to wait for, and which step to go to when it happens.
-import { editable, end, own, run, scenario, when, type Context, type End, type Start } from "telma";
-import { goTo, preload, type Page } from "telma/router";
+import { editable, end, own, run, scenario, when, type Context, type End, type Start } from "telmajs";
+import { goTo, preload, type Page } from "telmajs/router";
 import { Articles, App, Draft } from "./state.ts";
 import { SetArticles, PutArticle, SavePressed, RetryPressed, DiscardPressed, KeepPressed } from "./messages.ts";
 import { routes } from "./routes.ts";

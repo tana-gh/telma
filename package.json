@@ -1,5 +1,5 @@
 {
-  "name": "telma",
+  "name": "telmajs",
   "version": "0.1.0",
   "description": "A web UI library where each flow of your app reads from start to finish, and can be saved, restored and tested",
   "keywords": [

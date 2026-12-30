@@ -13,10 +13,10 @@ import {
   when,
   type App,
   type Start,
-} from "telma";
-import { For, hydrate, mount, view } from "telma/dom";
-import { createRouter, defineRoutes, RouterView } from "telma/router";
-import { createServerApp } from "telma/server";
+} from "telmajs";
+import { For, hydrate, mount, view } from "telmajs/dom";
+import { createRouter, defineRoutes, RouterView } from "telmajs/router";
+import { createServerApp } from "telmajs/server";
 
 /** How long each run took, in milliseconds. Doesn't include the layout and painting that follow. */
 type Times = Record<string, number[]>;

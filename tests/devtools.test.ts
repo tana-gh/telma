@@ -166,7 +166,7 @@ function writeApp(options = ""): string {
   cleanups.push(() => rmSync(dir, { recursive: true }));
   writeFileSync(
     join(dir, "main.ts"),
-    `import { command, createApp, store } from "telma";
+    `import { command, createApp, store } from "telmajs";
      const S = store("s", { state: { text: "" } });
      const Set = command("SetText", S, (s, text) => { s.text = text; });
      const make = (Root) => createApp({ root: Root${options} });
@@ -184,7 +184,7 @@ function writeApp(options = ""): string {
   );
   return dir;
 }
-const ALIAS = { resolve: { alias: { telma: `${ROOT}/src/index.ts` } } };
+const ALIAS = { resolve: { alias: { telmajs: `${ROOT}/src/index.ts` } } };
 
 test("the past can be shown from the history, then left or resumed from", { timeout: 20_000 }, async () => {
   const { page, errors } = await visit(await serve(configOf(writeApp(", historyLimit: 4"), {}, ALIAS)));
@@ -364,7 +364,7 @@ test("changing the code while it is open gives a new diagram", { timeout: 20_000
   const write = (step: string, extra = "") =>
     writeFileSync(
       join(dir, "main.ts"),
-      `import { event, scenario, store, when } from "telma";
+      `import { event, scenario, store, when } from "telmajs";
        const go = event("Go");
        scenario("s", store("m"), "first", {
          first: () => [when(go).do(($) => $.to("${step}"))],
@@ -374,7 +374,7 @@ test("changing the code while it is open gives a new diagram", { timeout: 20_000
   write("second");
   writeFileSync(join(dir, "index.html"), `<body><script type="module" src="/main.ts"></script></body>`);
   const server = await serve(
-    configOf(dir, {}, { base: "/app/", resolve: { alias: { telma: `${ROOT}/src/index.ts` } } }),
+    configOf(dir, {}, { base: "/app/", resolve: { alias: { telmajs: `${ROOT}/src/index.ts` } } }),
   );
   const { page } = await visit(server);
   await page.getByRole("button", { name: "Devtools" }).click();

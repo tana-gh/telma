@@ -1,8 +1,8 @@
-// Used in place of "telma" by the examples shown in frames. Tells the site around them where their scenarios are.
-import { type App, type AppOptions, createApp as create } from "telma";
+// Used in place of "telmajs" by the examples shown in frames. Tells the site around them where their scenarios are.
+import { type App, type AppOptions, createApp as create } from "telmajs";
 import type { DemoReport } from "./state.ts";
 
-export * from "telma";
+export * from "telmajs";
 
 /** Both "checkout/login" and "board/saving[key]" are shown by the name of the scenario alone. */
 const nameOf = (path: string) =>

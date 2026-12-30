@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
-import { createApp, end, event, query, scenario, when, type End } from "telma";
-import { For, mount as mountNormally, Show, Switch, view, type Children } from "telma/dom";
+import { createApp, end, event, query, scenario, when, type End } from "telmajs";
+import { For, mount as mountNormally, Show, Switch, view, type Children } from "telmajs/dom";
 import { mount } from "./mount.ts";
 import { Add, AddPressed, changesIn, cleanup, Data, double, Root, Set, show, visible } from "./views.ts";
 

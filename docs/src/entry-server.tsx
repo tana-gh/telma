@@ -1,6 +1,6 @@
-import { loadPage, RouterView } from "telma/router";
-import { createServerApp } from "telma/server";
-import type { MadePage } from "telma/vite";
+import { loadPage, RouterView } from "telmajs/router";
+import { createServerApp } from "telmajs/server";
+import type { MadePage } from "telmajs/vite";
 import { routes, shown } from "./pages.ts";
 import { head, router } from "./router.ts";
 import { scenarios } from "./scenarios.ts";

@@ -1,5 +1,5 @@
 // Scenario: what to wait for, and which step to go to when it happens.
-import { editable, run, scenario, when, type EventContext } from "telma";
+import { editable, run, scenario, when, type EventContext } from "telmajs";
 import { saveMemo } from "./api.ts";
 import { AddMemo, CancelPressed, ClearDraft, SavePressed } from "./messages.ts";
 import { App, canSave, Draft, type Memo } from "./state.ts";

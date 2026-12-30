@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { command, event, lock, reveal, scenario, secret, store, when, type Secret } from "telma";
-import { For, Show, view } from "telma/dom";
+import { command, event, lock, reveal, scenario, secret, store, when, type Secret } from "telmajs";
+import { For, Show, view } from "telmajs/dom";
 import { reload } from "./helpers.ts";
 import { mount } from "./mount.ts";
 import { AddPressed, Changed, cleanup, Data, editing, Set, show } from "./views.ts";

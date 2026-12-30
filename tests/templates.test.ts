@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { chromium, firefox, webkit, type Browser } from "playwright";
 import { createBuilder, createLogger, createServer, preview, type InlineConfig } from "vite";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { defineRoutes } from "telma/router";
+import { defineRoutes } from "telmajs/router";
 import { createTable } from "../src/router/table.ts";
 import { telma } from "../src/compiler/vite.ts";
 import { templateOf } from "../src/template-of.ts";
@@ -15,9 +15,9 @@ const FILES: Record<string, string> = {
   "templates/admin.html": html("admin"),
   "templates/unused.html": html("unused"),
   "app.tsx": `
-import { command, end, event, own, scenario, store, when, bind } from "telma";
-import { view } from "telma/dom";
-import { createRouter, defineRoutes, goTo, RouterView } from "telma/router";
+import { command, end, event, own, scenario, store, when, bind } from "telmajs";
+import { view } from "telmajs/dom";
+import { createRouter, defineRoutes, goTo, RouterView } from "telmajs/router";
 export const routes = defineRoutes({ path: "/", children: { home: { path: "" }, about: { path: "about" }, draft: { path: "draft" },
   old: { path: "old" }, later: { path: "later" }, admin: { path: "admin", children: { top: { path: "" }, users: { path: "users" } } } } }, { base: import.meta.env.BASE_URL });
 export const Draft = store("draft", { state: { text: "" } });
@@ -41,10 +41,10 @@ export const router = createRouter(routes, { view: Layout, scenarios: [moving], 
   old: { view: Text("old"), redirect: () => routes.to("admin.top") },
   later: { view: Text("later"), redirect: () => (globalThis.document ? routes.to("admin.top") : null) },
   admin: { children: { top: { view: Text("admin top") }, users: { view: () => import("./users.tsx") } } } } });`,
-  "users.tsx": `import { view } from "telma/dom"; export default view(() => <h1>users</h1>);`,
-  "client.tsx": `import { createApp } from "telma"; import { hydrate, serverState } from "telma/dom"; import { loadPage, RouterView, syncRoutes } from "telma/router"; import { App, router, routes } from "./app.tsx";
+  "users.tsx": `import { view } from "telmajs/dom"; export default view(() => <h1>users</h1>);`,
+  "client.tsx": `import { createApp } from "telmajs"; import { hydrate, serverState } from "telmajs/dom"; import { loadPage, RouterView, syncRoutes } from "telmajs/router"; import { App, router, routes } from "./app.tsx";
 const app = createApp({ root: App, router, snapshot: location.search ? undefined : serverState(), onError: (e) => { console.error(e); } }); await loadPage(app); hydrate(app, <RouterView />, document.getElementById("a")!); syncRoutes(app); Object.assign(window, { go: (name) => app.trySend(routes.Navigate, routes.to(name)) }); document.body.dataset.ready = "yes";`,
-  "entry.tsx": `import { createServerApp } from "telma/server"; import { loadPage, RouterView } from "telma/router"; import { App, router, routes } from "./app.tsx";
+  "entry.tsx": `import { createServerApp } from "telmajs/server"; import { loadPage, RouterView } from "telmajs/router"; import { App, router, routes } from "./app.tsx";
 export const urls = () => router.urls();
 export async function render(url: URL) { const app = createServerApp({ root: App, router }); app.emit(routes.NavigateRequested, routes.parse(url)); await loadPage(app);
   return { status: app.ask(routes.current)?.name === "missing" ? 404 : 200, ...app.finish(<RouterView />), head: "<title>t</title>" }; }`,

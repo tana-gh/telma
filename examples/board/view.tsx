@@ -1,5 +1,5 @@
-import { bind, maybe } from "telma";
-import { For, Show, Switch, view, type Children } from "telma/dom";
+import { bind, maybe } from "telmajs";
+import { For, Show, Switch, view, type Children } from "telmajs/dom";
 import type { Card, ColumnId } from "./types.ts";
 import { Clashes, Draft, Filter, nextOps, Notice, Pending } from "./state.ts";
 import {

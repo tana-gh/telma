@@ -1,7 +1,7 @@
-import { createApp, replace } from "telma";
-import { hydrate, serverState } from "telma/dom";
-import { syncHead } from "telma/head";
-import { loadPage, RouterView, syncRoutes } from "telma/router";
+import { createApp, replace } from "telmajs";
+import { hydrate, serverState } from "telmajs/dom";
+import { syncHead } from "telmajs/head";
+import { loadPage, RouterView, syncRoutes } from "telmajs/router";
 import { fetchArticles, saveArticle } from "../articles/api.ts";
 import { App } from "../articles/state.ts";
 import { head, router } from "../articles/router.tsx";

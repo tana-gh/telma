@@ -1,5 +1,5 @@
 // The page that lists the articles.
-import { For, view } from "telma/dom";
+import { For, view } from "telmajs/dom";
 import { routes } from "./routes.ts";
 import { Articles } from "./state.ts";
 

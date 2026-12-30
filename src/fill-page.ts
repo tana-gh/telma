@@ -1,4 +1,4 @@
-// Putting what was made on the server into the page. For what telma({ pages }) builds, as telma/server/internal. Not for use in apps.
+// Putting what was made on the server into the page. For what telma({ pages }) builds, as telmajs/server/internal. Not for use in apps.
 import { escape } from "./html.ts";
 import { type TemplateInfo, templateOf, TEMPLATES } from "./template-of.ts";
 import type { ServerPage } from "./server.ts";

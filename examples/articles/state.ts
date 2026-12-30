@@ -1,5 +1,5 @@
 // State: the values the app holds.
-import { store } from "telma";
+import { store } from "telmajs";
 import type { Article } from "./types.ts";
 
 /** items is null until the articles have been fetched. */

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { createApp, end, event, maybe, scenario, when, type End, type Snapshot } from "telma";
-import { createRouter, goTo, preload } from "telma/router";
-import { createServerApp } from "telma/server";
+import { createApp, end, event, maybe, scenario, when, type End, type Snapshot } from "telmajs";
+import { createRouter, goTo, preload } from "telmajs/router";
+import { createServerApp } from "telmajs/server";
 import { reload } from "./helpers.ts";
 import { BASE, cleanUp, cleanUpHistory, show, path, title, status, click, until, pass } from "./pages.ts";
 import {

@@ -225,7 +225,7 @@ export function pages(entry: string): Plugin {
     load(id) {
       if (id !== `\0${VIRTUAL}`) return null;
       return `import * as entry from ${JSON.stringify(slashed(resolve(config.root, entry)))};
-import { fillPage } from "telma/server/internal";
+import { fillPage } from "telmajs/server/internal";
 const templates = ${JSON.stringify(templates)};
 const assets = ${JSON.stringify(assets)};
 // Copied, as the bundler warns about reading what a file may not export.

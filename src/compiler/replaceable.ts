@@ -30,8 +30,8 @@ export function replaceableViews(
         for (const specifier of statement.specifiers as Node[]) {
           if (specifier.importKind === "type") continue;
           const name = specifier.imported?.name;
-          if (statement.source.value === "telma/dom" && name === "view") makers.add(specifier.local.name);
-          if (statement.source.value === "telma" && /^(store|scenario|command|event)$/.test(name ?? "event")) {
+          if (statement.source.value === "telmajs/dom" && name === "view") makers.add(specifier.local.name);
+          if (statement.source.value === "telmajs" && /^(store|scenario|command|event)$/.test(name ?? "event")) {
             return null;
           }
         }

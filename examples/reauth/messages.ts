@@ -1,5 +1,5 @@
 // Messages: commands that change the state, and events that say what happened.
-import { command, event, secret, type Secret } from "telma";
+import { command, event, secret, type Secret } from "telmajs";
 import { Cart, LoginForm } from "./state.ts";
 import type { Item, Prices } from "./types.ts";
 

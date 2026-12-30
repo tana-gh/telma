@@ -1,8 +1,8 @@
 // What the tests of the router share: showing an app at a URL, and waiting for the browser.
 import { afterEach, beforeEach, expect, vi } from "vitest";
-import type { App } from "telma";
-import { mount } from "telma/dom";
-import { RouterView, syncRoutes, type SyncRoutesOptions } from "telma/router";
+import type { App } from "telmajs";
+import { mount } from "telmajs/dom";
+import { RouterView, syncRoutes, type SyncRoutesOptions } from "telmajs/router";
 import { markHistory, returnToMark, roomInHistory } from "./history-limit.ts";
 
 export const BASE = "/_t";

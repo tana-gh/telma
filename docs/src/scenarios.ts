@@ -1,5 +1,5 @@
 // Everything the reader can do other than moving between pages.
-import { editable, elapsed, event, maybe, own, query, run, scenario, type Scenario, when } from "telma";
+import { editable, elapsed, event, maybe, own, query, run, scenario, type Scenario, when } from "telmajs";
 import { routes } from "./pages.ts";
 import { find, loadSearch, type Found } from "./search.ts";
 import type { PackageManager } from "./site.ts";

@@ -97,7 +97,7 @@ Copy the starter, a small memo app with configuration and tests, and install Tel
 ```sh
 npx degit tana-gh/telma/examples/starter my-app
 cd my-app
-npm install telma
+npm install telmajs
 npm run dev
 ```
 
@@ -116,7 +116,7 @@ The tests and the benchmark also need Google Chrome.
 | `pnpm test` | Runs all tests (Node.js and Chrome) |
 | `pnpm test:browsers` | Runs the tests of views in Firefox and WebKit too. Install them first with `pnpm exec playwright install --with-deps firefox webkit`. Not part of `pnpm check` |
 | `pnpm check:package` | Installs the built package into other apps, such as one made from the code in the Quick Start, and checks that they work (uses the network) |
-| `pnpm bench [commit]` | Measures performance. With a commit, also measures that version and points out differences of more than about 25%. The commit must be one that has `telma/router` |
+| `pnpm bench [commit]` | Measures performance. With a commit, also measures that version and points out differences of more than about 25%. The commit must be one that has `telmajs/router` |
 | `pnpm flow <path>` | Prints the flow diagrams and the list of effects |
 | `pnpm shapes <directory>` | Checks for changes in the shapes of saved data |
 | `pnpm docs:dev` | Serves the documentation site. Run `pnpm --dir docs install` first |

@@ -1,7 +1,7 @@
 // A small app shared by tests of views, and showing views in the page.
 import { afterEach } from "vitest";
-import { command, createApp, event, query, scenario, store, when } from "telma";
-import type { Rendered } from "telma/dom";
+import { command, createApp, event, query, scenario, store, when } from "telmajs";
+import type { Rendered } from "telmajs/dom";
 import { mount } from "./mount.ts";
 
 export const Data = store("data", { state: { n: 0, on: false, text: "", rows: [1, 2] } });

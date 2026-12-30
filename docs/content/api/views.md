@@ -4,11 +4,11 @@ description: Defining views, branching and repeating, showing them on a page, an
 
 # Views
 
-Views are written in JSX. Everything on this page is imported from `telma/dom`.
+Views are written in JSX. Everything on this page is imported from `telmajs/dom`.
 
 ## Defining
 
-::: api telma/dom
+::: api telmajs/dom
 - `view`: [Views](../guide/views.md)
 - `ViewContext`
 - `Children`: [Wrapper components](../guide/components.md#wrapper-components)
@@ -17,7 +17,7 @@ Views are written in JSX. Everything on this page is imported from `telma/dom`.
 
 ## Branching and repeating
 
-::: api telma/dom
+::: api telmajs/dom
 - `Show`: [Switching what is shown](../guide/views.md#switching-what-is-shown)
 - `Switch`: [Switching what is shown](../guide/views.md#switching-what-is-shown)
 - `For`: [Repeating](../guide/views.md#repeating)
@@ -25,7 +25,7 @@ Views are written in JSX. Everything on this page is imported from `telma/dom`.
 
 ## Showing on a page
 
-::: api telma/dom
+::: api telmajs/dom
 - `mount`: [Your first app](../quick-start.md#startup)
 - `hydrate`: [Rendering on the server](../guide/ssr.md)
 - `serverState`: [Rendering on the server](../guide/ssr.md)
@@ -44,14 +44,14 @@ Attributes have the same names as in HTML and SVG. These differ, or don't exist 
 | `modal` | On `<dialog>`, opens it while it is present. See [Focus and dialogs](../guide/elements.md#focus-and-dialogs) |
 | `ref` | A function that is called with the element when it appears. See [Working with elements directly](../guide/elements.md#working-with-elements-directly) |
 
-::: api telma/dom
+::: api telmajs/dom
 - `Classes`: [Setting `class`](../guide/views.md#setting-class)
 - `RefTools`: [Working with elements directly](../guide/elements.md#working-with-elements-directly)
 :::
 
 ## Types
 
-::: types telma/dom
+::: types telmajs/dom
 - `Rendered`: The type of a JSX expression
 - `Received`: Marks the props a component received, so that it can spread them onto an element
 - `View`: What JSX is compiled into. You need it only to create elements without JSX

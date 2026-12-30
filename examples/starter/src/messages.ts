@@ -1,6 +1,6 @@
 // Messages: commands that change the state, and events that say what happened.
 // Views send only events. Commands are for scenarios.
-import { command, event } from "telma";
+import { command, event } from "telmajs";
 import { Draft, Memos, type Memo } from "./state.ts";
 
 export const ClearDraft = command("ClearDraft", Draft, (s) => {

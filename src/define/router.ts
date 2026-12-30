@@ -19,7 +19,7 @@ export interface Preload {
   readonly page: { readonly name: string };
 }
 
-/** What an app needs from a router. `telma/router` makes it, so apps without pages don't include that code. */
+/** What an app needs from a router. `telmajs/router` makes it, so apps without pages don't include that code. */
 export interface RouterPart {
   /** Holds the current page. It is placed outside `root`, so every scenario and query can reach it. */
   readonly store: Store<any>;

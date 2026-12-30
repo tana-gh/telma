@@ -1,5 +1,5 @@
-import { createApp, maybe, type Snapshot } from "telma";
-import { mount } from "telma/dom";
+import { createApp, maybe, type Snapshot } from "telmajs";
+import { mount } from "telmajs/dom";
 import * as server from "./server.ts";
 import { App } from "./state.ts";
 import { board, editing } from "./scenario.ts";

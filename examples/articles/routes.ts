@@ -1,5 +1,5 @@
 // Routes: the pages and their URLs.
-import { defineRoutes } from "telma/router";
+import { defineRoutes } from "telmajs/router";
 
 export const routes = defineRoutes(
   { path: "/", children: { list: { path: "" }, edit: { path: "articles/:id" } } },

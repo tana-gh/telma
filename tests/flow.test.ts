@@ -156,8 +156,8 @@ function analyzed(files: string | Record<string, string>): Flow {
 }
 
 const HEAD = `
-  import { call, command, end, event, isLocked, lock, maybe, own, query, run, scenario, store, when } from "telma";
-  import { view } from "telma/dom";
+  import { call, command, end, event, isLocked, lock, maybe, own, query, run, scenario, store, when } from "telmajs";
+  import { view } from "telmajs/dom";
   const M = store("m", { state: { n: 0 } });
   const A = command("A", M, () => {});
   const B = command("B", M, () => {});
@@ -435,7 +435,7 @@ test("the path taken when refused gets a condition", () => {
 });
 
 test("reads onEnter, and lists a trySend that leads nowhere", () => {
-  const flow = analyzed(`${HEAD} import { onEnter } from "telma";
+  const flow = analyzed(`${HEAD} import { onEnter } from "telmajs";
     scenario("s", M, "a", {
       a: () => [onEnter(($) => { $.trySend(A); return $.to("b"); })],
       b: () => [onEnter(($) => $.send(A).to("a"))],
@@ -449,7 +449,7 @@ test("reads onEnter, and lists a trySend that leads nowhere", () => {
 });
 
 test("writes conditions on values with the name of what they read", () => {
-  const flow = analyzed(`${HEAD} import { query, maybe } from "telma";
+  const flow = analyzed(`${HEAD} import { query, maybe } from "telmajs";
     const total = query(M, (s) => s.n);
     const isBig = (n) => { return n > 100; };
     const Add = command("Add", M, (s) => { s.n++; });
@@ -488,7 +488,7 @@ test("a when without do is listed among what could not be read", () => {
 });
 
 test("reads what is left when something is missing in an array", () => {
-  const flow = analyzed(`${HEAD} import { createRouter, defineRoutes } from "telma/router";
+  const flow = analyzed(`${HEAD} import { createRouter, defineRoutes } from "telmajs/router";
     const Top = store("top", { children: [, M] });
     const s = scenario("s", Top, "a", { a: () => [, when(X).do(($) => $.to("b"))], b: () => [] });
     createRouter(defineRoutes({ path: "/", children: {} }), { scenarios: [, s], children: {} });`);
@@ -497,7 +497,7 @@ test("reads what is left when something is missing in an array", () => {
 });
 
 test("services go by their own names, as in the history", () => {
-  const flow = analyzed(`${HEAD} import { listen, run, service } from "telma";
+  const flow = analyzed(`${HEAD} import { listen, run, service } from "telmajs";
     const pay = service("payment", async () => {});
     const plain = async () => {};
     const exits = { ok: ($) => $.to("a"), fail: ($) => $.to("a"), onRestore: "rerun" };
@@ -510,7 +510,7 @@ test("services go by their own names, as in the history", () => {
 });
 
 test("reads unlocked", () => {
-  const flow = analyzed(`${HEAD} import { unlocked } from "telma";
+  const flow = analyzed(`${HEAD} import { unlocked } from "telmajs";
     scenario("s", M, "a", { a: () => [when(unlocked(M)).do(($) => $.to("b"))], b: () => [] });`);
   expect(flow.unread).toEqual([]);
   expect(renderScenario(flow.scenarios[0]!)).toContain('s0 -->|"m unlocked"| s1');
@@ -547,12 +547,12 @@ describe("the structure of scenarios", () => {
 
   test("finds called scenarios both from values and from types", () => {
     const flow = analyzed({
-      "parts/child.ts": `import * as t from "telma"; import { M } from "./m";
+      "parts/child.ts": `import * as t from "telmajs"; import { M } from "./m";
         export type Child = { a: {}; z: t.End };
         export const childWith = () => t.scenario<Child>("child", M, "a", { a: () => [], z: t.end });`,
-      "parts/m.ts": `import { store } from "telma"; export const M = store("m");`,
+      "parts/m.ts": `import { store } from "telmajs"; export const M = store("m");`,
       "parts/index.ts": `export * from "./child"; export { M as Root } from "./m";`,
-      "main.ts": `import { call, scenario, type Scenario } from "telma";
+      "main.ts": `import { call, scenario, type Scenario } from "telmajs";
         import { childWith, Root, type Child } from "./parts";
         const exits = { z: ($) => $.to("a") };
         const p1 = (c: ReturnType<typeof childWith>) => scenario("p1", Root, "a", { a: () => [call(c, exits)] });
@@ -619,7 +619,7 @@ describe("what could not be read is reported", () => {
       "Too many branches",
     ],
   ])("%s", (_, code, message) => {
-    const { unread } = analyzed(`${HEAD} import { bind, call, lock, run, unlocked } from "telma"; ${code}`);
+    const { unread } = analyzed(`${HEAD} import { bind, call, lock, run, unlocked } from "telmajs"; ${code}`);
     expect(unread.map(({ text }) => text)).toContainEqual(expect.stringContaining(message));
   });
 });
@@ -663,13 +663,13 @@ describe("effects", () => {
   });
 
   test("shows the location of sends outside views too", () => {
-    const flow = analyzed(`${HEAD} import { syncUrl } from "telma/url"; syncUrl(app, { request: X });`);
+    const flow = analyzed(`${HEAD} import { syncUrl } from "telmajs/url"; syncUrl(app, { request: X });`);
     expect(sectionOf(flow, "X")).toMatch(/Sent by: .*main\.tsx:\d+ \(`syncUrl`\)/);
     expect(flow.unread).toEqual([]);
   });
 
   test("lists the effects of input connected with bind, and inputs that accept nothing", () => {
-    const flow = analyzed(`${HEAD} import { bind, editable, isEditable } from "telma";
+    const flow = analyzed(`${HEAD} import { bind, editable, isEditable } from "telmajs";
       const P = store("p", { children: [M] });
       const Lost = store("lost", { state: { t: "" } });
       const field = bind(Lost, "t");
@@ -694,7 +694,7 @@ describe("effects", () => {
   });
 
   test("follows commands sent on the way, and what depends on positions, locks and own", () => {
-    const flow = analyzed(`${HEAD} import { own } from "telma";
+    const flow = analyzed(`${HEAD} import { own } from "telmajs";
       const N = store("n", { state: { n: 0 } });
       const Other = store("other", { state: { n: 0 } });
       const Form = store("form", { state: { n: 0 } });
@@ -747,7 +747,7 @@ describe("events that many steps wait for", () => {
     names.map((name, i) => `${name}: () => [when(X).do(($) => $.to("${names[i + 1] ?? name}"))]`).join(", ");
 
   test("the diagram keeps only enough to show the way, and a table lists every path", () => {
-    const flow = analyzed(`${HEAD} import { editable } from "telma";
+    const flow = analyzed(`${HEAD} import { editable } from "telmajs";
       const Draft = store("draft", { state: { title: "" } });
       const NavigateRequested = event("NavigateRequested");
       const open = ($, route) => {
@@ -825,8 +825,8 @@ test("the diagram", () => {
 
 test("storeEach and at are read as one definition", () => {
   const flow =
-    analyzed(`import { at, bind, callEach, command, editable, event, isLocked, lock, own, query, scenario, store, storeEach, when } from "telma";
-    import { view } from "telma/dom";
+    analyzed(`import { at, bind, callEach, command, editable, event, isLocked, lock, own, query, scenario, store, storeEach, when } from "telmajs";
+    import { view } from "telmajs/dom";
     const List = store("list", { state: { items: [] } });
     const Draft = storeEach("draft", { keys: ["a", "b"], state: { text: "" } });
     const Clear = command("Clear", Draft, (s) => { s.text = ""; });
@@ -853,7 +853,7 @@ test("storeEach and at are read as one definition", () => {
 
 test("reads parallel scenarios, series of values and conditions on time, and reports mistakes with callEach", () => {
   const flow = analyzed({
-    "main.ts": `import { call, callEach, command, elapsed, event, listen, maybe, own, query, reached, scenario, store, view, when, end } from "telma";
+    "main.ts": `import { call, callEach, command, elapsed, event, listen, maybe, own, query, reached, scenario, store, view, when, end } from "telmajs";
       const Ops = store("ops", { state: { ids: [], at: 0 } });
       const Form = store("form");
       const App = store("app", { children: [Ops] });
@@ -898,7 +898,7 @@ test("reads parallel scenarios, series of values and conditions on time, and rep
 
 test("follows scenarios returned together by a function, from the types of a view's props", () => {
   const flow = analyzed({
-    "all.ts": `import { event, scenario, store, when } from "telma";
+    "all.ts": `import { event, scenario, store, when } from "telmajs";
       export const M = store("m");
       export const E = event("E");
       export function allWith() {
@@ -906,7 +906,7 @@ test("follows scenarios returned together by a function, from the types of a vie
         const two = scenario("two", M, "a", { a: () => [] });
         return { one, two };
       }`,
-    "view.tsx": `import { view } from "telma/dom";
+    "view.tsx": `import { view } from "telmajs/dom";
       import { allWith } from "./all";
       type All = ReturnType<typeof allWith>;
       type Extra = { label: string };
@@ -923,7 +923,7 @@ test("follows scenarios returned together by a function, from the types of a vie
 
 test("reads routes, the messages of the router, and the scenarios of pages", () => {
   const flow = analyzed(`${HEAD}
-    import { defineRoutes, createRouter, goTo, preload } from "telma/router";
+    import { defineRoutes, createRouter, goTo, preload } from "telmajs/router";
     const routes = defineRoutes({ path: "/", children: { home: { path: "" }, edit: { path: ":id" } } });
     const always = scenario("always", M, "a", { a: () => [when(routes.Navigated).do(($) => $.stay())] });
     const editing = scenario("editing", M, "a", {

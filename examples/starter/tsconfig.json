@@ -8,7 +8,7 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "jsx": "preserve",
-    "jsxImportSource": "telma",
+    "jsxImportSource": "telmajs",
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noEmit": true,

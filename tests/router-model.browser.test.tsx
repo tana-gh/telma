@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
-import { command, createApp, event, scenario, store, when, type Start } from "telma";
-import { view } from "telma/dom";
-import { createRouter, defineRoutes, goTo, type Page } from "telma/router";
+import { command, createApp, event, scenario, store, when, type Start } from "telmajs";
+import { view } from "telmajs/dom";
+import { createRouter, defineRoutes, goTo, type Page } from "telmajs/router";
 import { randomFrom } from "./helpers.ts";
 import { BASE, cleanUpHistory, pass, path, show, title } from "./pages.ts";
 

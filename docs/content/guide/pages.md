@@ -10,10 +10,10 @@ If your app has several pages, start with [Routing](./routing.md). It does what 
 
 ## Keeping the URL in step
 
-`syncUrl` from `telma/url` keeps the page and the URL in step.
+`syncUrl` from `telmajs/url` keeps the page and the URL in step.
 
 ```ts
-import { syncUrl } from "telma/url";
+import { syncUrl } from "telmajs/url";
 
 syncUrl(app, {
   route, // The current page. null if it isn't decided yet
@@ -60,10 +60,10 @@ syncUrl(app, {
 
 ## Titles and other parts of `<head>`
 
-`syncHead` from `telma/head` keeps the title, and any `<meta>` and `<link>` you add, in step with the page. As with the URL, you determine them in one place from a scenario's position.
+`syncHead` from `telmajs/head` keeps the title, and any `<meta>` and `<link>` you add, in step with the page. As with the URL, you determine them in one place from a scenario's position.
 
 ```ts
-import { syncHead, type Head } from "telma/head";
+import { syncHead, type Head } from "telmajs/head";
 
 const head = query(App, (_, ask): Head => {
   const { step, data } = ask(editing);

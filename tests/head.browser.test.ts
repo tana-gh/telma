@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "vitest";
-import { command, createApp, query, store } from "telma";
-import { syncHead, type Head } from "telma/head";
+import { command, createApp, query, store } from "telmajs";
+import { syncHead, type Head } from "telmajs/head";
 
 const Data = store("data", { state: { title: "One", description: "", other: 0 } });
 const Set = command("Set", Data, (s, change: Partial<typeof Data.initial>) => {

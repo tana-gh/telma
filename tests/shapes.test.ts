@@ -184,7 +184,7 @@ let base: string;
 beforeAll(() => {
   base = mkdtempSync(join(tmpdir(), "telma-shapes-"));
   mkdirSync(join(base, "node_modules"));
-  symlinkSync(ROOT, join(base, "node_modules/telma"));
+  symlinkSync(ROOT, join(base, "node_modules/telmajs"));
   writeFileSync(
     join(base, "tsconfig.json"),
     JSON.stringify({ extends: join(ROOT, "tsconfig.json"), compilerOptions: { types: [] }, include: ["**/*.ts"] }),
@@ -197,7 +197,7 @@ function project(code: string, dir = join(base, `app${count++}`)): string {
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, "app.ts"),
-    `import { end, scenario, secret, store, type End, type Position, type Secret, type Start } from "telma";\n${code}`,
+    `import { end, scenario, secret, store, type End, type Position, type Secret, type Start } from "telmajs";\n${code}`,
   );
   return dir;
 }
@@ -410,7 +410,7 @@ describe("comparing with the record", () => {
 
   test("storeEach shapes are recorded separately from a store of the same name", () => {
     const each = (type: string, rest = "") =>
-      `${state("{ a: 1 }")} import { storeEach } from "telma"; export const E = storeEach("m", { keys: ["x", "y"], state: null! as ${type}${rest} });`;
+      `${state("{ a: 1 }")} import { storeEach } from "telmajs"; export const E = storeEach("m", { keys: ["x", "y"], state: null! as ${type}${rest} });`;
     const { errors, next } = publish(each("{ b: string }"));
     expect(errors).toEqual([]);
     expect(Object.entries(next.stores).map(([name, { shape }]) => [name, shape])).toEqual([

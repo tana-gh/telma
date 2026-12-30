@@ -9,7 +9,7 @@
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "jsx": "preserve",
-    "jsxImportSource": "telma",
+    "jsxImportSource": "telmajs",
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noEmit": true,

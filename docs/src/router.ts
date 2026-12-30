@@ -1,7 +1,7 @@
 // Which view each page shows, and what search engines are told about it.
-import { query } from "telma";
-import type { Head } from "telma/head";
-import { createRouter } from "telma/router";
+import { query } from "telmajs";
+import type { Head } from "telmajs/head";
+import { createRouter } from "telmajs/router";
 import { loaders } from "virtual:pages";
 import touchIcon from "../../assets/logo/apple-touch-icon.png?no-inline";
 import oldFavicon from "../../assets/logo/favicon.ico?no-inline";

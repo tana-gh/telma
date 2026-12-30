@@ -38,7 +38,7 @@ export interface AppOptions {
   root: Store<any>;
   /** The scenarios to run from the start. Leave out those that others start with `call` or `callEach`. */
   scenarios?: readonly RootScenario[];
-  /** What `createRouter` of `telma/router` made, if the app has pages. */
+  /** What `createRouter` of `telmajs/router` made, if the app has pages. */
   router?: Router;
   /** Made with `replace`: what to use in place of services, as in tests and on a server. By default, the real ones. */
   services?: readonly Replacement[];
@@ -121,7 +121,7 @@ export interface Watcher {
 
 /**
  * Starts an app: creates the state, or restores it from `snapshot`, and runs the scenarios.
- * To show it on a page, pass it to `mount` of `telma/dom`. It also works without a page, as in tests.
+ * To show it on a page, pass it to `mount` of `telmajs/dom`. It also works without a page, as in tests.
  */
 export function createApp(options: AppOptions): App {
   const hot = globalThis.__TELMA_HOT__?.(options.root.name);
@@ -136,7 +136,7 @@ export function createApp(options: AppOptions): App {
   return startApp(options, { track: hot?.track });
 }
 
-/** For `telma/server` only, which describes what differs from the browser. */
+/** For `telmajs/server` only, which describes what differs from the browser. */
 export const startOnServer = (options: AppOptions, onLeft: (service: Service<any>) => void): App =>
   startApp({ ...options, historyLimit: 0 }, { onServer: true, onLeft });
 

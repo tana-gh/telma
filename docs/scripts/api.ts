@@ -1,5 +1,5 @@
 // Takes the types and comments of the public API out of Telma's source, and turns them into Markdown.
-// An article lists the names to show between "::: api telma" and ":::", with links to where the guide explains them.
+// An article lists the names to show between "::: api telmajs" and ":::", with links to where the guide explains them.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseSync } from "vite";
@@ -148,12 +148,20 @@ function describe(name: string, { module, nodes }: Declaration): string {
 // ---- Articles ----
 
 /** What can be imported, but only for use by Telma itself. */
-const INTERNAL: Record<string, readonly string[]> = { "telma/head": ["HEAD_MARK", "tagsOf"] };
+const INTERNAL: Record<string, readonly string[]> = { "telmajs/head": ["HEAD_MARK", "tagsOf"] };
 /** Those not here are only for the code that the compiler produces. */
-const PUBLIC = ["telma", "telma/dom", "telma/router", "telma/url", "telma/head", "telma/server", "telma/vite"];
+const PUBLIC = [
+  "telmajs",
+  "telmajs/dom",
+  "telmajs/router",
+  "telmajs/url",
+  "telmajs/head",
+  "telmajs/server",
+  "telmajs/vite",
+];
 
 const exportsFrom = (entry: string) => {
-  const file = ENTRIES[entry.replace(/^telma/, ".")];
+  const file = ENTRIES[entry.replace(/^telmajs/, ".")];
   if (!file) throw new Error(`Nothing can be imported from ${entry}`);
   return exportsOf(join(ROOT, file));
 };

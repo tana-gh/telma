@@ -1,5 +1,5 @@
-import { bind } from "telma";
-import { For, Show, view } from "telma/dom";
+import { bind } from "telmajs";
+import { For, Show, view } from "telmajs/dom";
 import { SearchIcon } from "./icons.tsx";
 import { results, search, SearchDismissed, SearchRequested, selected, SelectionMoved } from "./scenarios.ts";
 import { Query } from "./state.ts";
