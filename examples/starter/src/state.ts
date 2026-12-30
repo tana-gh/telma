@@ -1,5 +1,5 @@
 // State: the values the app holds.
-import { query, store } from "telma";
+import { query, store } from "telmajs";
 
 export type Memo = { id: string; text: string };
 

@@ -1,5 +1,5 @@
 // State: the values the app holds.
-import { query, store } from "telma";
+import { query, store } from "telmajs";
 import type { Card, ColumnId, Op } from "./types.ts";
 
 export const COLUMNS: readonly { id: ColumnId; name: string }[] = [

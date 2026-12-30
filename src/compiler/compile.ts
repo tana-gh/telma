@@ -271,7 +271,7 @@ export function compile(source: string, file: string, { hot = false, name = "" }
       ]
     : expression(program, 0, source.length);
   const header = [
-    `import * as ${prefix} from "telma/dom/internal";`,
+    `import * as ${prefix} from "telmajs/dom/internal";`,
     ...templates.map(
       ({ html, fragment, svg }, i) =>
         `const ${prefix}_t${i} = ${prefix}.template(${JSON.stringify(html)}${svg ? `, ${fragment}, true` : fragment ? ", true" : ""});`,
@@ -292,7 +292,7 @@ export function compile(source: string, file: string, { hot = false, name = "" }
 function importedControls(program: Node): Map<string, string> {
   const found = new Map<string, string>();
   for (const statement of program.body as Node[]) {
-    if (statement.type !== "ImportDeclaration" || statement.source.value !== "telma/dom") continue;
+    if (statement.type !== "ImportDeclaration" || statement.source.value !== "telmajs/dom") continue;
     for (const specifier of statement.specifiers as Node[]) {
       const name = specifier.imported?.name;
       if (["Show", "For", "Switch"].includes(name)) found.set(specifier.local.name, name);

@@ -20,7 +20,7 @@ export function mount(app: App, view: Rendered | View, target: Element): () => v
 }
 
 /**
- * Takes over the HTML made by `telma/server`, using its elements as they are.
+ * Takes over the HTML made by `telmajs/server`, using its elements as they are.
  * If `target` is empty, does the same as `mount`. If the HTML doesn't match the state, warns and builds it anew.
  */
 export function hydrate(app: App, view: Rendered | View, target: Element): () => void {
@@ -52,7 +52,7 @@ function assertConnected(target: Element): void {
 /** The id of the element that holds the state in the page. */
 export const STATE_ID = "telma-state";
 
-/** The state sent by `telma/server` together with the HTML. `undefined` if there is none. */
+/** The state sent by `telmajs/server` together with the HTML. `undefined` if there is none. */
 export function serverState(): Snapshot | undefined {
   const text = document.getElementById(STATE_ID)?.textContent;
   return text ? JSON.parse(text) : undefined;

@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
-import { command, store } from "telma";
-import { For, view } from "telma/dom";
+import { command, store } from "telmajs";
+import { For, view } from "telmajs/dom";
 import { changesIn, cleanup, Data, Set, show } from "./views.ts";
 import { randomFrom } from "./helpers.ts";
 

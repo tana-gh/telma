@@ -1,4 +1,4 @@
-import { command, query, store } from "telma";
+import { command, query, store } from "telmajs";
 import type { PackageManager } from "./site.ts";
 
 export const THEMES = ["dark", "light"] as const;

@@ -4,11 +4,11 @@ description: Defining stores, queries, commands and events, connecting inputs, a
 
 # State and messages
 
-These define what an app consists of. Everything on this page is imported from `telma`.
+These define what an app consists of. Everything on this page is imported from `telmajs`.
 
 ## Stores
 
-::: api telma
+::: api telmajs
 - `store`: [State and messages](../guide/state.md)
 - `storeEach`: [Keeping a store for each item](../guide/combining.md#keeping-a-store-for-each-item)
 - `at`: [Keeping a store for each item](../guide/combining.md#keeping-a-store-for-each-item)
@@ -18,7 +18,7 @@ These define what an app consists of. Everything on this page is imported from `
 
 Pass any of these to `ask`, as well as a store or a scenario.
 
-::: api telma
+::: api telmajs
 - `query`: [Computing values with queries](../guide/state.md#computing-values-with-queries)
 - `maybe`: [Rules](../guide/views.md#rules)
 - `isLocked`: [Locking a store](../guide/locks.md#locking-a-store)
@@ -27,20 +27,20 @@ Pass any of these to `ask`, as well as a store or a scenario.
 
 ## Messages
 
-::: api telma
+::: api telmajs
 - `command`: [Changing state with commands](../guide/state.md#changing-state-with-commands)
 - `event`: [Events that carry a value](../guide/state.md#events-that-carry-a-value)
 :::
 
 ## Inputs
 
-::: api telma
+::: api telmajs
 - `bind`: [Connecting inputs](../guide/inputs.md#connecting-inputs)
 :::
 
 ## Secret values
 
-::: api telma
+::: api telmajs
 - `secret`: [Secret values](../guide/saving.md#secret-values)
 - `reveal`: [Secret values](../guide/saving.md#secret-values)
 - `isLost`: [Secret values](../guide/saving.md#secret-values)
@@ -52,7 +52,7 @@ Pass any of these to `ask`, as well as a store or a scenario.
 
 You rarely write these yourself, since TypeScript works them out.
 
-::: types telma
+::: types telmajs
 - `Store`: What `store` returns, and `at` for a `storeEach`
 - `StoreEach`: What `storeEach` returns
 - `Query`: What `query` returns

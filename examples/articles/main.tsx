@@ -1,7 +1,7 @@
-import { createApp, type Snapshot } from "telma";
-import { mount } from "telma/dom";
-import { syncHead } from "telma/head";
-import { RouterView, syncRoutes } from "telma/router";
+import { createApp, type Snapshot } from "telmajs";
+import { mount } from "telmajs/dom";
+import { syncHead } from "telmajs/head";
+import { RouterView, syncRoutes } from "telmajs/router";
 import { App } from "./state.ts";
 import { head, router } from "./router.tsx";
 

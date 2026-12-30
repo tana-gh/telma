@@ -82,7 +82,7 @@ A function that returns JSX. It shows the state and emits events. See [Views](./
 
 ### Page
 
-One of the places in an app that has a URL. With `telma/router`, pages are the ends of the tree passed to `defineRoutes`. See [Routing](./routing.md).
+One of the places in an app that has a URL. With `telmajs/router`, pages are the ends of the tree passed to `defineRoutes`. See [Routing](./routing.md).
 
 ### Binding
 

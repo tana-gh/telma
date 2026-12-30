@@ -1,6 +1,6 @@
 // Views: what surrounds every page. The pages themselves are in list.tsx and edit.tsx.
-import { Switch, view, type Children } from "telma/dom";
-import { RouterView } from "telma/router";
+import { Switch, view, type Children } from "telmajs/dom";
+import { RouterView } from "telmajs/router";
 import { RetryPressed } from "./messages.ts";
 import { routes } from "./routes.ts";
 import { fetching } from "./scenario.ts";

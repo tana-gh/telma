@@ -116,7 +116,7 @@ A task can't be saved in the middle. If the app is saved during `paying` and res
 
 ```ts
 // api.ts
-import { service } from "telma";
+import { service } from "telmajs";
 
 export const pay = service("pay", async (payment: Payment, signal: AbortSignal): Promise<{ receipt: string }> => {
   const response = await fetch("/pay", { method: "POST", body: JSON.stringify(payment), signal });
@@ -128,7 +128,7 @@ export const pay = service("pay", async (payment: Payment, signal: AbortSignal):
 Pass it on as it is, as in `run(pay, payment, { ... })`. Normally there is nothing else to do. To use another function, tell the app.
 
 ```ts
-import { createApp, replace } from "telma";
+import { createApp, replace } from "telmajs";
 
 const app = createApp({
   root: App,

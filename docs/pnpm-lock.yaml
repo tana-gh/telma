@@ -11,7 +11,7 @@ importers:
       minisearch:
         specifier: 7.3.0
         version: 7.3.0
-      telma:
+      telmajs:
         specifier: link:..
         version: link:..
     devDependencies:

@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { compile } from "../src/compiler/compile.ts";
 import { CompileError } from "../src/compiler/error.ts";
 
-const imports = `import { For, Show, Switch } from "telma/dom";\n`;
+const imports = `import { For, Show, Switch } from "telmajs/dom";\n`;
 const compiled = (code: string) => compile(imports + code, "a.tsx")!.code;
 const html = (jsx: string) => {
   const literal = compiled(`const v = ${jsx};`).match(/_t0 = _telma\.template\((".*")\);/)![1]!;
@@ -34,9 +34,9 @@ describe("output", () => {
   </section>
 );`),
     ).toMatchInlineSnapshot(`
-      "import * as _telma from "telma/dom/internal";
+      "import * as _telma from "telmajs/dom/internal";
       const _telma_t0 = _telma.template("<section class=\\"cart\\"><h2>Cart</h2><p>Total: <b> </b> yen</p><button>Buy</button></section>");
-      import { For, Show, Switch } from "telma/dom";
+      import { For, Show, Switch } from "telmajs/dom";
       const v = (
         _telma.rendered((_s) => { const _root = _telma_t0(); const _n0 = _telma.at(_root, 1, 1, 0); const _n1 = _telma.at(_root, 2); _telma.text(_s, _n0, () => (ask(total))); _telma.on(_n1, "click", () => emit(Buy)); _telma.attr(_s, _n1, "disabled", () => (ask(busy))); _telma.setAttr(_n1, "title", label); return _root; })
       );"
@@ -54,11 +54,11 @@ describe("output", () => {
   </ul>
 );`),
     ).toMatchInlineSnapshot(`
-      "import * as _telma from "telma/dom/internal";
+      "import * as _telma from "telmajs/dom/internal";
       const _telma_t0 = _telma.template("<li> </li>");
       const _telma_t1 = _telma.template("<p>Failed</p>");
       const _telma_t2 = _telma.template("<ul><!----><!----><!----><!----></ul>");
-      import { For, Show, Switch } from "telma/dom";
+      import { For, Show, Switch } from "telmajs/dom";
       const v = (
         _telma.rendered((_s) => { const _root = _telma_t2(); const _n0 = _telma.at(_root, 0); const _n1 = _telma.at(_root, 1); const _n2 = _telma.at(_root, 2); const _n3 = _telma.at(_root, 3); _telma.each(_s, _n0, () => (ask(rows)), (r) => r.id, (r) => _telma.rendered((_s) => { const _root = _telma_t0(); const _n0 = _telma.at(_root, 0); _telma.text(_s, _n0, () => (r().name)); return _root; })); _telma.show(_s, _n1, () => (ask(error)), _telma.rendered((_s) => { const _root = _telma_t1(); return _root; })); _telma.steps(_s, _n2, () => (ask(flow)), { idle: null, busy: () => Busy({ "kind": "a", "big": true, "n": (1), }) }); _telma.place(_s, _n3, Footer({ })); return _root; })
       );"

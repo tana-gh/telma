@@ -1,8 +1,8 @@
 import { describe, expect, test, vi } from "vitest";
-import { bind, createApp, maybe, query, scenario, when, type Snapshot } from "telma";
-import { hydrate, mount, serverState, view } from "telma/dom";
-import { createRouter, defineRoutes, loadPage, RouterView, syncRoutes, type SyncRoutesOptions } from "telma/router";
-import { createServerApp } from "telma/server";
+import { bind, createApp, maybe, query, scenario, when, type Snapshot } from "telmajs";
+import { hydrate, mount, serverState, view } from "telmajs/dom";
+import { createRouter, defineRoutes, loadPage, RouterView, syncRoutes, type SyncRoutesOptions } from "telmajs/router";
+import { createServerApp } from "telmajs/server";
 import { pickFrom, reload } from "./helpers.ts";
 import {
   BASE,

@@ -13,10 +13,10 @@ import {
   store,
   when,
   type Snapshot,
-} from "telma";
-import { For, hydrate, serverState, Show, Switch, view, type Rendered } from "telma/dom";
-import { hot } from "telma/dom/internal";
-import { createServerApp } from "telma/server";
+} from "telmajs";
+import { For, hydrate, serverState, Show, Switch, view, type Rendered } from "telmajs/dom";
+import { hot } from "telmajs/dom/internal";
+import { createServerApp } from "telmajs/server";
 
 const Data = store("data", {
   state: { text: "one", on: false, open: false, pick: "a", kind: "x", password: secret("pw"), rows: ["a", "b"] },

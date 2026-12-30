@@ -1,5 +1,5 @@
-import { For, Show, Switch, view } from "telma/dom";
-import { maybe, secret } from "telma";
+import { For, Show, Switch, view } from "telmajs/dom";
+import { maybe, secret } from "telmajs";
 import type { Item } from "./types.ts";
 import { Cart, LoginForm, total } from "./state.ts";
 import {

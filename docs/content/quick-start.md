@@ -5,7 +5,7 @@ description: Start a new app with Telma, or add it to an existing one, and build
 # Quick Start
 
 ::: warning Experimental
-Telma is still experimental. Its API may change without notice.
+Telma is still experimental. Its API may change without notice. On npm, its name is `telmajs`.
 :::
 
 You need [Node.js](https://nodejs.org/) 22.12 or later. Some knowledge of TypeScript and JSX helps.
@@ -19,14 +19,14 @@ The starter is a small memo app that already includes configuration, tests and s
 ```sh [npm]
 npx degit tana-gh/telma/examples/starter my-app
 cd my-app
-npm install telma
+npm install telmajs
 npm run dev
 ```
 
 ```sh [pnpm]
 pnpm dlx degit tana-gh/telma/examples/starter my-app
 cd my-app
-pnpm add telma
+pnpm add telmajs
 pnpm dev
 ```
 
@@ -43,12 +43,12 @@ Telma works with [Vite](https://vite.dev/) 8 and TypeScript 7.
 ::: code-group
 
 ```sh [npm]
-npm install telma
+npm install telmajs
 npm install -D vite@8 typescript@7
 ```
 
 ```sh [pnpm]
-pnpm add telma
+pnpm add telmajs
 pnpm add -D vite@8 typescript@7
 ```
 
@@ -59,7 +59,7 @@ Add the plugin to your Vite config.
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import { telma } from "telma/vite";
+import { telma } from "telmajs/vite";
 
 export default defineConfig({ plugins: [telma()] });
 ```
@@ -67,7 +67,7 @@ export default defineConfig({ plugins: [telma()] });
 In `tsconfig.json`, load the JSX types from Telma.
 
 ```json
-{ "compilerOptions": { "jsx": "preserve", "jsxImportSource": "telma" } }
+{ "compilerOptions": { "jsx": "preserve", "jsxImportSource": "telmajs" } }
 ```
 
 To see flow diagrams in the [devtools](./guide/devtools.md) too, also install `mermaid@13`.
@@ -89,7 +89,7 @@ Put the files in `src/`.
 
 ```ts
 // state.ts
-import { query, store } from "telma";
+import { query, store } from "telmajs";
 
 export type Item = { id: string; price: number };
 
@@ -105,7 +105,7 @@ A store owns a part of the state. Stores can have children, and one store at the
 
 ```ts
 // messages.ts
-import { command, event } from "telma";
+import { command, event } from "telmajs";
 import { Cart, type Item } from "./state.ts";
 
 export const AddItem = command("AddItem", Cart, (s, item: Item) => {
@@ -128,7 +128,7 @@ First, what the scenario asks of the server. Wrapped in `service`, it can be [re
 
 ```ts
 // api.ts
-import { service } from "telma";
+import { service } from "telmajs";
 
 export type Payment = { amount: number; key: string };
 
@@ -143,7 +143,7 @@ Then the scenario itself.
 
 ```ts
 // checkout.ts
-import { end, lock, run, scenario, when, type End } from "telma";
+import { end, lock, run, scenario, when, type End } from "telmajs";
 import { pay, type Payment } from "./api.ts";
 import { AddItem, AddPressed, BuyPressed, CancelPressed, ClearCart } from "./messages.ts";
 import { App, Cart, total } from "./state.ts";
@@ -187,7 +187,7 @@ A scenario is in one step at a time. A step is a function that takes its data an
 
 ```tsx
 // view.tsx
-import { For, Switch, view } from "telma/dom";
+import { For, Switch, view } from "telmajs/dom";
 import { AddPressed, BuyPressed, CancelPressed } from "./messages.ts";
 import { checkout } from "./checkout.ts";
 import { Cart, total } from "./state.ts";
@@ -226,8 +226,8 @@ A view reads the state with `ask` and tells what the user did with `emit`. Apart
 
 ```tsx
 // main.tsx
-import { createApp } from "telma";
-import { mount } from "telma/dom";
+import { createApp } from "telmajs";
+import { mount } from "telmajs/dom";
 import { checkout } from "./checkout.ts";
 import { App } from "./state.ts";
 import { CartView } from "./view.tsx";

@@ -7,7 +7,7 @@ description: Test scenarios without a page, and views in a real browser.
 Scenarios are where an app's logic is, and they can be tested without a page. Create an app, emit events as a view would, and check the scenario's position and the state.
 
 ```ts
-import { createApp, replace } from "telma";
+import { createApp, replace } from "telmajs";
 import { expect, test, vi } from "vitest";
 import { pay } from "./api.ts";
 import { checkout } from "./checkout.ts";

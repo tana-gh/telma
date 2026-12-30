@@ -1,6 +1,6 @@
 // The articles, and the addresses of pages.
-import { query } from "telma";
-import { defineRoutes } from "telma/router";
+import { query } from "telmajs";
+import { defineRoutes } from "telmajs/router";
 import { pages } from "virtual:pages";
 import { App } from "./state.ts";
 

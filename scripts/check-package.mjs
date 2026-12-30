@@ -42,7 +42,7 @@ function writeApp(app) {
   );
   writeFileSync(
     join(app, "src/entry-server.tsx"),
-    `import { createServerApp } from "telma/server";
+    `import { createServerApp } from "telmajs/server";
 import { checkout } from "./checkout.ts";
 import { AddPressed } from "./messages.ts";
 import { App } from "./state.ts";
@@ -70,7 +70,7 @@ export function render() {
         noEmit: true,
         strict: true,
         jsx: "preserve",
-        jsxImportSource: "telma",
+        jsxImportSource: "telmajs",
       },
       include: ["src", "vite.config.ts"],
     }),
@@ -111,7 +111,7 @@ async function checkApp(manager, tarball, browser) {
       name: "app",
       private: true,
       type: "module",
-      dependencies: { telma: `file:${tarball}` },
+      dependencies: { telmajs: `file:${tarball}` },
       devDependencies: versions,
     }),
   );
@@ -264,28 +264,28 @@ async function checkStarter(tarball, browser) {
   console.log("starter: tests, type check, build, commands and page all work");
 }
 
-/** Imports from every entry of the package, and uses those that the other apps don't, such as telma/router. */
+/** Imports from every entry of the package, and uses those that the other apps don't, such as telmajs/router. */
 async function checkEntries(tarball, browser) {
   const app = join(work, "entries");
   mkdirSync(join(app, "src"), { recursive: true });
   const write = (name, code) => writeFileSync(join(app, name), code);
-  const names = Object.keys(entries).map((entry) => entry.replace(/^\./, "telma"));
-  // Vite's own types need those of Node.js, so leave out telma/vite here. The starter checks its types.
-  const inBrowser = names.filter((name) => name !== "telma/vite");
+  const names = Object.keys(entries).map((entry) => entry.replace(/^\./, "telmajs"));
+  // Vite's own types need those of Node.js, so leave out telmajs/vite here. The starter checks its types.
+  const inBrowser = names.filter((name) => name !== "telmajs/vite");
   write("src/every.ts", inBrowser.map((name, i) => `export * as entry${i} from "${name}";\n`).join(""));
   write("every.js", names.map((name) => `await import("${name}");\n`).join(""));
   write(
     "index.html",
     '<!doctype html><link rel="icon" href="data:," /><script type="module" src="/src/main.tsx"></script>',
   );
-  write("vite.config.ts", 'import { telma } from "telma/vite";\nexport default { plugins: [telma()] };\n');
-  write("src/item.tsx", 'import { view } from "telma/dom";\nexport default view(() => <h1>Item</h1>);\n');
+  write("vite.config.ts", 'import { telma } from "telmajs/vite";\nexport default { plugins: [telma()] };\n');
+  write("src/item.tsx", 'import { view } from "telmajs/dom";\nexport default view(() => <h1>Item</h1>);\n');
   write(
     "src/main.tsx",
-    `import { createApp, query, store } from "telma";
-import { mount, view } from "telma/dom";
-import { syncHead } from "telma/head";
-import { createRouter, defineRoutes, RouterView, syncRoutes } from "telma/router";
+    `import { createApp, query, store } from "telmajs";
+import { mount, view } from "telmajs/dom";
+import { syncHead } from "telmajs/head";
+import { createRouter, defineRoutes, RouterView, syncRoutes } from "telmajs/router";
 
 const routes = defineRoutes({ path: "/", children: { list: { path: "" }, item: { path: "items/:id" } } });
 const App = store("app", { state: {} });
@@ -317,7 +317,7 @@ mount(app, <RouterView />, document.body);
         strict: true,
         skipLibCheck: false,
         jsx: "preserve",
-        jsxImportSource: "telma",
+        jsxImportSource: "telmajs",
       },
       include: ["src"],
     }),
@@ -356,13 +356,13 @@ async function checkPages(app, write, build) {
   write("templates/items.html", html("items"));
   write(
     "vite.config.ts",
-    'import { telma } from "telma/vite";\nexport default { plugins: [telma({ pages: "src/server.tsx" })] };\n',
+    'import { telma } from "telmajs/vite";\nexport default { plugins: [telma({ pages: "src/server.tsx" })] };\n',
   );
   write(
     "src/server.tsx",
-    `import { store } from "telma";
-import { view } from "telma/dom";
-import { createServerApp } from "telma/server";
+    `import { store } from "telmajs";
+import { view } from "telmajs/dom";
+import { createServerApp } from "telmajs/server";
 
 const App = store("app", { state: {} });
 const Page = view(() => <h1>Made</h1>);

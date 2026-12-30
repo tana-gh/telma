@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "minisearch": "7.3.0",
-    "telma": "link:.."
+    "telmajs": "link:.."
   },
   "devDependencies": {
     "markdown-it": "15.2.1",

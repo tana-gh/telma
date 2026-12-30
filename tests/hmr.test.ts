@@ -21,7 +21,7 @@ afterEach(async ({ task }) => {
 });
 
 const STATE = `
-import { command, event, scenario, store, when } from "telma";
+import { command, event, scenario, store, when } from "telmajs";
 export const Data = store("data", { state: { n: 0 } });
 export const Add = command("Add", Data, (s) => { s.n += 1; });
 export const Go = event("Go");
@@ -32,17 +32,17 @@ export const flow = scenario("flow", Data, "idle", {
   busy: () => [add],
 });`;
 const VIEW = `
-import { view } from "telma/dom";
+import { view } from "telmajs/dom";
 import { AddPressed, Data, flow } from "./state.ts";
 const Count = view(({ ask, emit }) => <button id="add" onClick={() => emit(AddPressed)}>{ask(Data).n}x</button>);
 export const Main = view(({ ask }) => <section><Count /><i>{ask(flow).step}</i></section>);`;
 const PAGE = `
-import { view } from "telma/dom";
+import { view } from "telmajs/dom";
 import { Main } from "./view.tsx";
 export const Page = view(() => <main><input id="free" /><Main /><p>after</p></main>);`;
 const ENTRY = `
-import { createApp } from "telma";
-import { mount } from "telma/dom";
+import { createApp } from "telmajs";
+import { mount } from "telmajs/dom";
 import { Page } from "./page.tsx";
 import { Data, flow, Go } from "./state.ts";
 const app = createApp({ root: Data, scenarios: [flow] });
@@ -73,9 +73,9 @@ async function open(
     plugins: [telma()],
     resolve: {
       alias: [
-        { find: /^telma$/, replacement: `${SRC}/index.ts` },
-        { find: /^telma\/dom$/, replacement: `${SRC}/dom.ts` },
-        { find: /^telma\/dom\/internal$/, replacement: `${SRC}/dom/internal.ts` },
+        { find: /^telmajs$/, replacement: `${SRC}/index.ts` },
+        { find: /^telmajs\/dom$/, replacement: `${SRC}/dom.ts` },
+        { find: /^telmajs\/dom\/internal$/, replacement: `${SRC}/dom/internal.ts` },
       ],
     },
     server: { host: "127.0.0.1", port: 5390 },
@@ -196,31 +196,31 @@ test("reloads when the name of an exported view changes", { timeout: 20_000 }, a
 });
 
 test.each([
-  ["creates a store", `import { store } from "telma"; const S = store("s"); export const V = view(() => <p />);`],
+  ["creates a store", `import { store } from "telmajs"; const S = store("s"); export const V = view(() => <p />);`],
   ["does something on load", `export const V = view(() => <p />); start();`],
   ["exports something else by default", `const V = view(() => <p />); export default [V];`],
   ["also exports something other than views", `export const V = view(() => <p />); export const size = 3;`],
 ])("a file that %s is not replaced in place", (_, code) => {
-  const source = `import { view } from "telma/dom";\n${code}`;
+  const source = `import { view } from "telmajs/dom";\n${code}`;
   expect(compile(source, "a.tsx", { hot: true })!.code).not.toContain("import.meta.hot");
 });
 
 test("the code for replacement is added only in development", () => {
-  const source = `import { view } from "telma/dom";
+  const source = `import { view } from "telmajs/dom";
 type P = {}; const A = view<P>(() => <p />); const size = 3; export const B = view(() => <A />); export type { P };`;
   expect(compile(source, "a.tsx", { hot: true })!.code).toContain('.hot(import.meta.hot, { A, B }, ["B"]);');
   expect(compile(source, "a.tsx")!.code).not.toContain("import.meta.hot");
 });
 
 test("a file with nothing but a view without a name is replaced in place", () => {
-  const source = `import { view } from "telma/dom";\nexport default view(() => <p />);`;
+  const source = `import { view } from "telmajs/dom";\nexport default view(() => <p />);`;
   expect(compile(source, "a.tsx", { hot: true })!.code).toContain(
     '.hot(import.meta.hot, { default: _telma_default }, ["default"]);',
   );
 });
 
 test("only a view exported without a name is given one, wherever it is in the file", () => {
-  const source = `import { view } from "telma/dom";
+  const source = `import { view } from "telmajs/dom";
 const A = view(() => <p />);
 export default view(() => <A />);
 const B = view(() => <i />);`;

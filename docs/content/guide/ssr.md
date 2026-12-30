@@ -4,7 +4,7 @@ description: Make a page's HTML on the server, and let the browser take it over.
 
 # Rendering on the server
 
-With `telma/server`, you can make a page's HTML on the server (SSR), or make all pages into files when building. The page can be read before any script has loaded, and the browser then takes over the same elements. Views and scenarios need no changes.
+With `telmajs/server`, you can make a page's HTML on the server (SSR), or make all pages into files when building. The page can be read before any script has loaded, and the browser then takes over the same elements. Views and scenarios need no changes.
 
 There are three parts: a file that [makes a page](#making-the-page), an `index.html` that says [where to put it](#putting-it-into-the-page), and Vite, which [turns every page into a file](#making-pages-into-files) or gives [your server](#using-your-own-server) a function to call. This site is made in the first way, and [`examples/ssr/`](https://github.com/tana-gh/telma/tree/main/examples/ssr) runs the [articles example](../examples/articles.md) in the second.
 
@@ -12,8 +12,8 @@ There are three parts: a file that [makes a page](#making-the-page), an `index.h
 
 ```tsx
 // src/entry-server.tsx
-import { replace } from "telma";
-import { createServerApp } from "telma/server";
+import { replace } from "telmajs";
+import { createServerApp } from "telmajs/server";
 
 export async function render(url: URL) {
   const app = createServerApp({
@@ -29,8 +29,8 @@ export async function render(url: URL) {
 
 ```tsx
 // src/entry-client.tsx
-import { createApp } from "telma";
-import { hydrate, serverState } from "telma/dom";
+import { createApp } from "telmajs";
+import { hydrate, serverState } from "telmajs/dom";
 
 const app = createApp({ root: App, scenarios: [editing], snapshot: serverState() });
 hydrate(app, <ArticlesView editing={editing} />, document.getElementById("screen")!);
@@ -95,9 +95,9 @@ With the router, a whole file looks like this.
 
 ```tsx
 // src/entry-server.tsx
-import { loadPage, RouterView } from "telma/router";
-import { createServerApp } from "telma/server";
-import type { MadePage } from "telma/vite";
+import { loadPage, RouterView } from "telmajs/router";
+import { createServerApp } from "telmajs/server";
+import type { MadePage } from "telmajs/vite";
 
 export const urls = () => router.urls(); // Only to make pages into files
 
@@ -136,7 +136,7 @@ response.writeHead(status, headers).end(html);
 In development, use Vite as a middleware and get the same function from `devPages`.
 
 ```ts
-import { devPages } from "telma/vite";
+import { devPages } from "telmajs/vite";
 import { createServer } from "vite";
 
 const vite = await createServer({ server: { middlewareMode: true } });

@@ -1,5 +1,5 @@
-import type { App } from "telma";
-import { mount as mountNormally, type Rendered } from "telma/dom";
+import type { App } from "telmajs";
+import { mount as mountNormally, type Rendered } from "telmajs/dom";
 import { adopt, serve } from "../src/dom/mount.ts";
 import { htmlOf, serverDocument } from "../src/server-dom.ts";
 

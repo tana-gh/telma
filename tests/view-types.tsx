@@ -1,7 +1,7 @@
 // Type checks of views. Not run; verified by typecheck.
 
-import { bind, query, scenario } from "telma";
-import { Switch, view, type AttributesOf, type Children } from "telma/dom";
+import { bind, query, scenario } from "telmajs";
+import { Switch, view, type AttributesOf, type Children } from "telmajs/dom";
 import { Add, Data, double, Root } from "./views.ts";
 
 export const Bound = view(() => (

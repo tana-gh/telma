@@ -1,6 +1,6 @@
 // Views: show the state, and use events to tell what happened.
-import { bind } from "telma";
-import { For, Switch, view } from "telma/dom";
+import { bind } from "telmajs";
+import { For, Switch, view } from "telmajs/dom";
 import { CancelPressed, RemovePressed, SavePressed } from "./messages.ts";
 import { saving } from "./saving.ts";
 import { canSave, Draft, Memos } from "./state.ts";

@@ -1,5 +1,5 @@
 // Services: what the app asks of the world outside. These only wait a little instead of talking to a server.
-import { reveal, service, type Secret } from "telma";
+import { reveal, service, type Secret } from "telmajs";
 import { SessionExpired, type Payment, type Prices } from "./types.ts";
 
 const wait = (ms: number, signal: AbortSignal) =>

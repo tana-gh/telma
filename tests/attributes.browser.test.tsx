@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
-import { createApp } from "telma";
-import { For, Show, view, type AttributesOf, type Children, type Classes } from "telma/dom";
+import { createApp } from "telmajs";
+import { For, Show, view, type AttributesOf, type Children, type Classes } from "telmajs/dom";
 import { mount } from "./mount.ts";
 import { Add, AddPressed, Changed, cleanup, Data, Root, Set, show } from "./views.ts";
 

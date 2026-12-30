@@ -4,7 +4,7 @@ description: Give an app several pages, each with its own URL, view and scenario
 
 # Routing
 
-`telma/router` is for apps with several pages. You write the URLs as a tree, and say which view each page shows and which scenarios run there. Views can be loaded when they are first needed.
+`telmajs/router` is for apps with several pages. You write the URLs as a tree, and say which view each page shows and which scenarios run there. Views can be loaded when they are first needed.
 
 The [articles example](../examples/articles.md) uses it.
 
@@ -14,7 +14,7 @@ An app with a single flow doesn't need it. To tie the URL to the position of a s
 
 ```ts
 // routes.ts
-import { defineRoutes } from "telma/router";
+import { defineRoutes } from "telmajs/router";
 
 export const routes = defineRoutes({
   path: "/",
@@ -45,7 +45,7 @@ What comes after `?` and `#` isn't written in the tree. Every page has it as `qu
 
 ```tsx
 // router.tsx
-import { createRouter } from "telma/router";
+import { createRouter } from "telmajs/router";
 
 export const router = createRouter(routes, {
   view: Layout,
@@ -65,7 +65,7 @@ export const router = createRouter(routes, {
 
 ```tsx
 // main.tsx
-import { syncRoutes, RouterView } from "telma/router";
+import { syncRoutes, RouterView } from "telmajs/router";
 
 const app = createApp({ root: App, router });
 syncRoutes(app, { scroll: { focus: "main" } });
@@ -194,7 +194,7 @@ If the page doesn't change, the URL is put back.
 Write `goTo` in a step, with a page made by `routes.to`. It loads the view of that page, and then moves. Until then the previous page stays on the screen.
 
 ```ts
-import { goTo } from "telma/router";
+import { goTo } from "telmajs/router";
 
 saving: ({ id, article }) => [
   run(saveArticle, article, {

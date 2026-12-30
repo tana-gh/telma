@@ -1,5 +1,5 @@
 // State and scenarios can be tested without a page.
-import { bind, createApp, replace } from "telma";
+import { bind, createApp, replace } from "telmajs";
 import { beforeEach, expect, test, vi } from "vitest";
 import { saveMemo } from "./api.ts";
 import { CancelPressed, RemovePressed, SavePressed } from "./messages.ts";

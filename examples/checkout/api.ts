@@ -1,5 +1,5 @@
 // Services: what the app asks of the world outside. These only wait a little instead of talking to a server.
-import { service } from "telma";
+import { service } from "telmajs";
 import type { Payment } from "./types.ts";
 
 export const pay = service("pay", async ({ key }: Payment, signal: AbortSignal) => {

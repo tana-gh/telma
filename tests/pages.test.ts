@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { fillPage } from "../src/fill-page.ts";
 import { devPages, telma } from "../src/compiler/vite.ts";
 
-/** Inside the project, so that "telma" can be found. */
+/** Inside the project, so that "telmajs" can be found. */
 const root = join(import.meta.dirname, "..");
 const cleanups: (() => unknown)[] = [];
 afterEach(async () => {
@@ -15,8 +15,8 @@ afterEach(async () => {
 
 const INDEX = `<!doctype html><html><head><!-- head --></head><body><div id="a"><!--- html ---></div><!--state--><script type="module" src="/client.tsx"></script></body></html>`;
 const ENTRY = `
-import { createServerApp } from "telma/server";
-import { store } from "telma";
+import { createServerApp } from "telmajs/server";
+import { store } from "telmajs";
 import { First } from "./first.tsx";
 const App = store("app", { state: { name: "" } });
 const names = ["", "items/1", "日本語"];
@@ -35,10 +35,10 @@ export async function render(url: URL) {
 const FILES: Record<string, string> = {
   "index.html": INDEX,
   "client.tsx": `import "./first.tsx"; if (location.hash) import("./second.tsx"); else import("./third.tsx");`,
-  "first.tsx": `import { view } from "telma/dom"; export const First = view(() => <p>first</p>);`,
+  "first.tsx": `import { view } from "telmajs/dom"; export const First = view(() => <p>first</p>);`,
   "shared.ts": `export const shared = (text: string) => "shared " + text;`,
   "third.tsx": `import { shared } from "./shared.ts"; console.log(shared("third"));`,
-  "second.tsx": `import { shared } from "./shared.ts"; import "./second.css"; console.log(shared("second")); import { view } from "telma/dom"; export const Second = view(() => <p>second</p>);`,
+  "second.tsx": `import { shared } from "./shared.ts"; import "./second.css"; console.log(shared("second")); import { view } from "telmajs/dom"; export const Second = view(() => <p>second</p>);`,
   "second.css": "p { color: red }",
   "entry.tsx": ENTRY,
 };

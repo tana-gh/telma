@@ -1,5 +1,5 @@
 // State: the values the app holds.
-import { query, store } from "telma";
+import { query, store } from "telmajs";
 import type { Item } from "./types.ts";
 
 export const Cart = store("cart", { state: { items: [] as Item[] } });

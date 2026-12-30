@@ -7,7 +7,7 @@ A starting point for apps built with [Telma](https://github.com/tana-gh/telma). 
 ```sh
 npx degit tana-gh/telma/examples/starter my-app
 cd my-app
-npm install telma     # Also installs the other dependencies
+npm install telmajs     # Also installs the other dependencies
 npm run dev
 ```
 

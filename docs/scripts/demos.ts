@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, posix } from "node:path";
 import { build, type Plugin, type Rolldown } from "vite";
-import { telma } from "telma/vite";
+import { telma } from "telmajs/vite";
 import { codeFiles } from "../../src/devtools/files.ts";
 import { analyze } from "../../src/devtools/flow.ts";
 import { report } from "../../src/devtools/render.ts";
@@ -33,7 +33,7 @@ const reporter = (): Plugin => ({
   name: "demo-reporter",
   enforce: "pre",
   resolveId(id, importer) {
-    if (id !== "telma" || !importer?.startsWith(EXAMPLES)) return null;
+    if (id !== "telmajs" || !importer?.startsWith(EXAMPLES)) return null;
     return join(import.meta.dirname, "../src/demo-reporter.ts");
   },
   transformIndexHtml: () => [{ tag: "script", children: THEME, injectTo: "head" }],

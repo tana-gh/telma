@@ -1,5 +1,5 @@
-import { For, type Rendered, Show, view } from "telma/dom";
-import { RouterView } from "telma/router";
+import { For, type Rendered, Show, view } from "telmajs/dom";
+import { RouterView } from "telmajs/router";
 import { GitHubIcon, MenuIcon, ThemeIcon } from "./icons.tsx";
 import { Logo } from "./logo.tsx";
 import { type Heading, type Page, pageAt, routes, shown } from "./pages.ts";

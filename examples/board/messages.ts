@@ -1,5 +1,5 @@
 // Messages: commands that change the state, and events that say what happened.
-import { command, event } from "telma";
+import { command, event } from "telmajs";
 import { Saved, Pending, type Clash, Clashes, Notice } from "./state.ts";
 import type { Card, Change, ColumnId, Op } from "./types.ts";
 

@@ -1,4 +1,4 @@
-import { For, Show, Switch, view } from "telma/dom";
+import { For, Show, Switch, view } from "telmajs/dom";
 import { Cart, total } from "./state.ts";
 import { AddPressed, CancelPressed, CheckoutPressed } from "./messages.ts";
 import { checkout } from "./scenario.ts";

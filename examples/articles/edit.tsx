@@ -1,6 +1,6 @@
 // The page that edits an article.
-import { bind } from "telma";
-import { Show, Switch, view, type Children } from "telma/dom";
+import { bind } from "telmajs";
+import { Show, Switch, view, type Children } from "telmajs/dom";
 import { DiscardPressed, KeepPressed, SavePressed } from "./messages.ts";
 import { routes } from "./routes.ts";
 import { editing } from "./scenario.ts";

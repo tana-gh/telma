@@ -275,8 +275,8 @@ describe("in the browser", { concurrency: 4 }, () => {
       assert.equal(await background(), "rgb(230, 246, 244)");
       assert.equal(await icon(), "in-light");
       await page.getByRole("button", { name: "pnpm", exact: true }).first().click();
-      assert.equal(await page.getByText("npm install telma").first().isVisible(), false);
-      assert.equal(await page.getByText("pnpm add telma").first().isVisible(), true);
+      assert.equal(await page.getByText("npm install telmajs").first().isVisible(), false);
+      assert.equal(await page.getByText("pnpm add telmajs").first().isVisible(), true);
       await page.reload();
       await page.getByRole("button", { name: "Switch to the dark theme" }).waitFor();
       assert.equal(await background(), "rgb(230, 246, 244)");

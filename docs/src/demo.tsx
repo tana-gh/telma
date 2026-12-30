@@ -1,5 +1,5 @@
 // The examples running in frames, and their code. scripts/markdown.ts puts these in articles.
-import { type Children, type RefTools, view } from "telma/dom";
+import { type Children, type RefTools, view } from "telmajs/dom";
 import { CopyButton } from "./code.tsx";
 import { CodeExpanded, DemoReported } from "./scenarios.ts";
 import { Demos, type DemoReport, Expanded, Preferences } from "./state.ts";

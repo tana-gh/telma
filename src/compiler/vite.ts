@@ -60,7 +60,9 @@ function views({ devtools = true, hmr = true }: TelmaOptions, hasPages: boolean)
     // Only transformed code imports this, so Vite can't find it by scanning the app, and would reload the first page
     // it serves. Vite prepares only installed packages, so leave it alone when running from the source.
     config: () =>
-      import.meta.dirname.includes("node_modules") ? { optimizeDeps: { include: ["telma/dom/internal"] } } : undefined,
+      import.meta.dirname.includes("node_modules")
+        ? { optimizeDeps: { include: ["telmajs/dom/internal"] } }
+        : undefined,
 
     // ---- Devtools and replacement. Does nothing in production builds. ----
 

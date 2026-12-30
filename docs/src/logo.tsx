@@ -1,4 +1,4 @@
-import { view } from "telma/dom";
+import { view } from "telmajs/dom";
 import dark from "../../assets/logo/telma-horizontal-dark.svg?no-inline";
 import light from "../../assets/logo/telma-horizontal-light.svg?no-inline";
 

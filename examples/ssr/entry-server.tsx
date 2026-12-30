@@ -1,7 +1,7 @@
-import { maybe, replace } from "telma";
-import { loadPage, RouterView } from "telma/router";
-import { createServerApp } from "telma/server";
-import type { MadePage } from "telma/vite";
+import { maybe, replace } from "telmajs";
+import { loadPage, RouterView } from "telmajs/router";
+import { createServerApp } from "telmajs/server";
+import type { MadePage } from "telmajs/vite";
 import { fetchArticles } from "../articles/api.ts";
 import type { Article } from "../articles/types.ts";
 import { editing, fetching } from "../articles/scenario.ts";

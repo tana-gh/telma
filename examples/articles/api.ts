@@ -1,5 +1,5 @@
 // Services: what the app asks of the world outside. These only wait a little instead of talking to a server.
-import { service } from "telma";
+import { service } from "telmajs";
 import type { Article } from "./types.ts";
 
 const articles: Article[] = [

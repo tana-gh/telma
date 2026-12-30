@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { createApp, replace } from "telma";
+import { createApp, replace } from "telmajs";
 import { App } from "../examples/checkout/state.ts";
 import { pay } from "../examples/checkout/api.ts";
 import { checkout } from "../examples/checkout/scenario.ts";

@@ -40,7 +40,7 @@ export function tagsOf({ meta = [], link = [] }: Head): [tag: "meta" | "link", a
 }
 
 /**
- * Keeps `<title>`, `<meta>` and `<link>` in step with the state, and takes over those made by `telma/server`.
+ * Keeps `<title>`, `<meta>` and `<link>` in step with the state, and takes over those made by `telmajs/server`.
  * The returned function stops this, leaving the tags as they are.
  */
 export function syncHead(app: App, head: Source<Head>): () => void {

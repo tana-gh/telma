@@ -269,7 +269,7 @@ export function convert(source: string, path: string, base: string): Article {
     page: { path, title, description: fields.description ?? "", headings },
     sections,
     code: [
-      `import { view } from "telma/dom";`,
+      `import { view } from "telmajs/dom";`,
       `import { Demo, LongCode, StepLines } from "/src/demo.tsx";`,
       `import { CopyButton, ForPackageManager, PackageManagers } from "/src/code.tsx";`,
       `import { Logo } from "/src/logo.tsx";`,

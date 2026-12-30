@@ -1,4 +1,4 @@
-import type { Out } from "telma";
+import type { Out } from "telmajs";
 import { Conflict, type Card, type Change, type ColumnId, type Op } from "./types.ts";
 
 /** Runs inside the page in place of a server. What other people do also happens here. */

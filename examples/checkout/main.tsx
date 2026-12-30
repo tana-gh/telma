@@ -1,5 +1,5 @@
-import { createApp, type Snapshot } from "telma";
-import { mount } from "telma/dom";
+import { createApp, type Snapshot } from "telmajs";
+import { mount } from "telmajs/dom";
 import { App } from "./state.ts";
 import { checkout } from "./scenario.ts";
 import { ShopView } from "./view.tsx";

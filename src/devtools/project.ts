@@ -603,7 +603,7 @@ function lookup(name: string, scope: Scope): [Binding, Scope] | null {
 
 /** Whether it is imported from Telma itself. The examples in this repository also import it by relative path. */
 function isTelma(source: string, from: string): boolean {
-  if (source === "telma" || source.startsWith("telma/")) return true;
+  if (source === "telmajs" || source.startsWith("telmajs/")) return true;
   const target = locate(source, from);
   return target !== null && target.startsWith(TELMA + sep);
 }

@@ -7,7 +7,7 @@ import type { Chunk } from "./print.ts";
 import { isControl } from "./tags.ts";
 import { escape } from "../html.ts";
 
-/** Writes a call to a function of telma/dom/internal. */
+/** Writes a call to a function of telmajs/dom/internal. */
 export type Call = (name: string, ...args: Chunk[][]) => void;
 
 /** What the attributes of an element turn into. target refers to the element. */
@@ -19,7 +19,7 @@ export interface Attributes {
   finish(call: Call, target: () => Chunk[]): void;
 }
 
-/** prefix is the name that telma/dom/internal is imported as. */
+/** prefix is the name that telmajs/dom/internal is imported as. */
 export function attributesOf(node: Node, prefix: string): Attributes {
   const { name, attributes } = node.openingElement;
   const tag = name.name as string;

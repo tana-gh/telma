@@ -1,7 +1,7 @@
 // Router: which view each page shows, and which scenarios run there.
-import { maybe, query } from "telma";
-import type { Head } from "telma/head";
-import { createRouter } from "telma/router";
+import { maybe, query } from "telmajs";
+import type { Head } from "telmajs/head";
+import { createRouter } from "telmajs/router";
 import { routes } from "./routes.ts";
 import { editing, fetching } from "./scenario.ts";
 import { App } from "./state.ts";

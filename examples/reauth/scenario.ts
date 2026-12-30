@@ -1,5 +1,5 @@
 // Scenarios: what to wait for, and which step to go to when it happens.
-import { call, end, lock, own, run, scenario, unlocked, when, type End, type Secret, type Start } from "telma";
+import { call, end, lock, own, run, scenario, unlocked, when, type End, type Secret, type Start } from "telmajs";
 import { Cart, Session, App, LoginForm, total } from "./state.ts";
 import {
   AddItem,

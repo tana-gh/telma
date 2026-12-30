@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { basename, extname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { devPages, type RenderPage } from "telma/vite";
+import { devPages, type RenderPage } from "telmajs/vite";
 import { createBuilder, createServer as createViteServer } from "vite";
 import type { Article } from "../articles/types.ts";
 
